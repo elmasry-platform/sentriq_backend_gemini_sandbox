@@ -1,10 +1,11 @@
-name: CI
+name: ci
 
 on:
   push:
     branches:
       - main
-      - 'gemini/**'
+      - 'staging/**'
+      - 'instinct/**'
       - 'feat/**'
       - 'fix/**'
       - 'perf/**'

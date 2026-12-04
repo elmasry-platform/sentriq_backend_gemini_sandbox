@@ -11,7 +11,7 @@ All routes: `Authorization: Bearer <user JWT>`. The backend forwards the JWT; Po
 | GET /v1/forms/:id | api.v_forms | 200 |
 | POST /v1/forms/validate {tenantId,...} (needs hse.forms.read) | form_validate | 200 `{valid, errors}`: `errors` is the DB list untouched, `valid` = the list is empty (an empty form gives `[{"code":"no_answerable_question"}]`, so `valid:false`) |
 | POST /v1/forms | form_create_draft | 201 {id} |
-| PUT /v1/forms/:id | form_save_draft (expectedRevision) | 200 |
+| PUT /v1/forms/:id | form_save_draft (expectedRevision) | 200 (the new revision as a number) |
 | POST /v1/forms/:id/submit | form_submit_for_approval | 204 |
 | POST /v1/forms/:id/return | form_return_to_draft (expectedRevision, reason) | 204 |
 | POST /v1/forms/:id/approve | form_approve_publish | 200 {version} |
@@ -20,6 +20,25 @@ All routes: `Authorization: Bearer <user JWT>`. The backend forwards the JWT; Po
 | GET /v1/forms/:id/versions | api.v_form_versions (no snapshot body) | 200 list |
 | GET /v1/forms/:id/versions/:n | form_version_get | 200 snapshot |
 | GET /v1/forms/:id/compare?from&to | form_compare_versions | 200 |
+
+### Editing a published form (staging rule, DB 202612040001 on TEST)
+
+Revision/canary ceremony is for production only. On staging an edit replaces the existing version in place:
+`PUT /v1/forms/:id` on a **published** form keeps `status = published`, bumps `revision` by one, moves `updatedAt`,
+and writes one new `hse.form_versions` row whose snapshot is the edited content, so `GET /v1/forms/:id` and
+`GET /v1/forms/:id/versions` agree immediately after the call. No submit/approve round trip and no second person are
+needed for that edit: the editor's own account is enough (the DB writes `published_by` = caller and leaves
+`approved_by`/`approved_at` null because no approval happened). `POST /v1/forms/:id/submit`, `/return` and `/approve`
+are unchanged and still work for anyone who wants the review flow; a draft is still edited as a draft and writes no
+version row.
+
+Two states still refuse the edit: `in_approval` gives 423 `form_locked_in_approval`, and `retired` gives
+409 `form_status_transition_not_allowed` (before DB 202612040001 an edit silently moved a retired form to draft).
+The edit path validates the new definition first, so invalid content is 422 `form_validation_failed` and never
+becomes the served version. The database decides all of this; the Backend only forwards the call.
+
+Live check (writes to the target it is pointed at, creates its own fixture form, prints every request and response):
+`scripts/forms-published-edit-live-check.mjs`. Its env is listed at the top of the file.
 
 ## Expected denied / error responses (not interchangeable)
 | Situation | Response |
@@ -234,7 +253,7 @@ The body is `{code}` (and `message` only where noted). Show the UI text for the 
 | form_locked_in_approval | 423 | same | This form is waiting for approval and cannot be edited. | هذا النموذج بانتظار الموافقة ولا يمكن تعديله. |
 | form_status_transition_not_allowed | 409 | same | This form cannot move to that status from where it is now. | لا يمكن نقل النموذج إلى هذه الحالة من وضعه الحالي. |
 | form_status_unchanged | 409 | same | The form is already in that status. | النموذج بالفعل في هذه الحالة. |
-| form_content_change_requires_draft | 409 | same | Only a draft can be edited. Make a new draft first. | يمكن تعديل المسودة فقط. أنشئ مسودة جديدة أولًا. |
+| form_content_change_requires_draft | 409 | same | Only a draft can be edited. Make a new draft first. (A published form is edited in place on staging, and a retired form refuses the edit with form_status_transition_not_allowed; this code is left for a direct table write and for archived forms.) | يمكن تعديل المسودة فقط. أنشئ مسودة جديدة أولًا. |
 | form_insert_must_be_draft | 409 | same | A new form must start as a draft. | يجب أن يبدأ النموذج الجديد كمسودة. |
 | form_not_in_approval | 409 | same | This form is not waiting for approval. | هذا النموذج ليس بانتظار الموافقة. |
 | form_approver_must_differ_from_author | 403 | same, message = DB hint | You wrote this form, so someone else must approve it. (Show the server message if present.) | أنت كاتب هذا النموذج، لذلك يجب أن يوافق عليه شخص آخر. (اعرض رسالة الخادم إن وُجدت.) |
@@ -299,6 +318,7 @@ The body is `{code}` (and `message` only where noted). Show the UI text for the 
 | inspection_cancelled | 409 | same | This inspection was cancelled with its schedule. It cannot be changed. Nothing will be retried. | تم إلغاء هذا التفتيش مع جدوله. لا يمكن تعديله ولن تتم إعادة المحاولة. |
 | schedule_start_in_past | 422 | same | The start date cannot be in the past. | لا يمكن أن يكون تاريخ البدء في الماضي. |
 | schedule_end_before_start | 422 | same | The end date must be after the start date. | يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء. |
+| schedule_start_too_far / schedule_end_too_far (DB 088: start > 2 years ahead or end > 20 years after start) | 422 | same | The start or end date is too far in the future. | تاريخ البدء أو الانتهاء بعيد جدًا في المستقبل. |
 
 ### Evidence (spec only until DB 068 is on TEST)
 | DB name or Backend code | HTTP | Body code | UI text (EN) | UI text (AR, draft) |
@@ -309,6 +329,7 @@ The body is `{code}` (and `message` only where noted). Show the UI text for the 
 | evidence_scan_required / evidence_scan_state_invalid | 409 | same | The file is still being checked. Try again soon. | لا يزال الملف قيد الفحص. حاول مرة أخرى قريبًا. |
 | evidence_pending_expired | 409 | same | The upload took too long. Upload the file again. | استغرق الرفع وقتًا طويلًا. ارفع الملف مرة أخرى. |
 | evidence_object_missing | 409 | same | The file did not finish uploading. Upload it again. | لم يكتمل رفع الملف. ارفعه مرة أخرى. |
+| evidence_object_changed (DB 084/090: stored object id or eTag changed after Worker scan) | 409 | same | The file changed after it was checked. Upload it again. | تغيّر الملف بعد فحصه. ارفعه مرة أخرى. |
 | evidence_supersede_invalid | 409 | same | This file cannot be replaced. | لا يمكن استبدال هذا الملف. |
 | evidence_request_id_reused | 409 | same | This upload id was already used. Start the upload again. | تم استخدام معرّف الرفع هذا من قبل. ابدأ الرفع من جديد. |
 | evidence_ref_invalid (DB 076 draft, DE decision; final hash pending. Resubmit route: 22023 -> 422 {code}; sync answers/submit: op reason, SY001) | 422 | same | One of the attached files does not belong to this inspection, or it was replaced or rejected. Remove it and attach the file again. (Client rule, DB 076 draft: the check runs on EVERY answers autosave of a draft or returned inspection, so if an attached file later becomes rejected or replaced, every later save fails with this code until its id is removed from the answer. The UI must show which question holds it and let the user remove the id; the Backend does not name the question.) | أحد الملفات المرفقة لا يخص هذا التفتيش، أو تم استبداله أو رفضه. أزله وأرفق الملف مرة أخرى. (machine draft, needs native Arabic review) |
@@ -389,7 +410,7 @@ Routes with a query DTO (the list routes) answer 400 for an unknown parameter. R
 Read from DE's local v3 texts of 084 and 085 (signatures from the migration text). Where this section differs from the evidence notes above, this section is the newer reading; it still describes drafts.
 - **Order changes: scan before confirm.** A separate Worker identity (`sentriq_evidence_worker`, see `worker/README.md`) reads the stored object, hashes it, checks the type, and records the result with `evidence_worker_report_scan` (clean, infected or type_rejected, with sha256, size, detected mime, object id and etag). `api.evidence_confirm` then needs a clean Worker result AND a client sha256 equal to the Worker's sha256. The client must wait until the scan state is `clean` before it calls confirm. The Backend cannot record a scan result and holds no Worker secret.
 - **"clean" means type verified only.** The draft Worker checks the file header against the declared type. It is not a malware scan. No malware engine exists.
-- **Status function.** `api.evidence_get_status` is in the 084 draft (uploader only; `scanState` is `not_scanned`, `clean` or `rejected`; `evidence_not_found` for every other caller or id). The route `GET /v1/evidence/:id` can pass it through once 084 is applied and its signature is verified. Until then it is spec only.
+- **Status function.** `api.evidence_get_status` is in 084 (uploader only; `scanState` is `not_scanned`, `clean` or `rejected`; `evidence_not_found` for every other caller or id). The route `GET /v1/evidence/:id?tenantId=<uuid>` passes `api.evidence_get_status(p_tenant_id, p_evidence_id)` through (`{ id, status, scanState, fileName, sizeBytes }`). Note: the UI client must supply `?tenantId=<uuid>` just like `GET /v1/evidence/:id/download?tenantId=<uuid>`.
 - **Size limits.** `evidence_photo_too_large` and `evidence_file_too_large` are raised when the intent is created.
 - **100 MB and 20 files scope.** The totals count the inspection's own evidence plus the evidence of its findings. Follow-up and action evidence is NOT counted. This is a gap, reported to DE. The final gate is the database; the Backend usage check stays OFF (`evidenceFlags.usageRpc` false).
 - **Unique storage key.** 084 adds a global unique constraint on `storage_key`. A duplicate is not yet mapped by the Backend; DE has to name the error.

@@ -3,7 +3,6 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
 import { applyHardening } from '../src/hardening';
-import { THROTTLE_LIMITS } from '../src/throttle';
 
 const USER = { id: '11111111-1111-4111-8111-111111111111', email: 'u@example.com' };
 const TENANT = '22222222-2222-4222-8222-222222222222';
@@ -140,13 +139,40 @@ describe('App rate limit (e2e)', () => {
     await app.close();
   });
 
-  it('answers 429 on the request after the per-address limit in a minute', async () => {
+  // THROTTLE_LIMITS (src/throttle.ts): anonymous requests only hit the ip bucket (300/min); a bearer token adds the token bucket (100/min).
+  it('answers 429 on the 301st anonymous request in a minute from one address', async () => {
     const server = app.getHttpServer();
-    for (let i = 0; i < THROTTLE_LIMITS.ip.limit; i++) {
+    for (let i = 0; i < 300; i++) {
       const ok = await request(server).get('/health');
       expect(ok.status).toBe(200);
     }
     const limited = await request(server).get('/health');
+    expect(limited.status).toBe(429);
+  });
+
+});
+
+describe('App rate limit, token bucket (e2e)', () => {
+  let app: INestApplication;
+  beforeAll(async () => {
+    process.env.SUPABASE_URL = 'https://ref.supabase.co';
+    process.env.SUPABASE_ANON_KEY = 'anon';
+    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
+    app = moduleRef.createNestApplication();
+    applyHardening(app);
+    await app.init();
+  });
+  afterAll(async () => {
+    await app.close();
+  });
+
+  it('answers 429 on the 101st request in a minute from one bearer token', async () => {
+    const server = app.getHttpServer();
+    for (let i = 0; i < 100; i++) {
+      const ok = await request(server).get('/health').set('Authorization', 'Bearer rate-limit-probe');
+      expect(ok.status).toBe(200);
+    }
+    const limited = await request(server).get('/health').set('Authorization', 'Bearer rate-limit-probe');
     expect(limited.status).toBe(429);
   });
 });
