@@ -45,22 +45,23 @@ describe('DB contract', () => {
     }
   });
 
-  it('review decide depends on migration 062 (p_flagged_question_ids), so the backend must not deploy before it', () => {
-    expect(DB_CONTRACT['inspection_review_decide']).toMatchObject({ migration: '062 (M04)', status: 'pending' });
+  it('review decide depends on migration 062 (p_flagged_question_ids), which is applied on TEST', () => {
+    expect(DB_CONTRACT['inspection_review_decide']).toMatchObject({ migration: '062 (M04)', status: 'on_test' });
     expect(backendCode).toContain('p_flagged_question_ids');
     expect(pendingDbObjects().length).toBeGreaterThan(0);
   });
 
   it('scripts/check-db-contract.sql covers every callable view and RPC in DB_CONTRACT with matching kind, caller, args, and grant', () => {
     const sql = readFileSync(join(__dirname, '..', 'scripts', 'check-db-contract.sql'), 'utf8');
-    const sqlEntries = new Map<string, { kind: string; caller: string; args: string | null; grant: string }>();
-    const rowRe = /\(\s*'(view|rpc)'\s*,\s*'(backend|worker)'\s*,\s*'([a-z0-9_]+)'\s*,\s*(null|'[^']*')\s*,\s*'([a-z0-9_]+)'/g;
+    const sqlEntries = new Map<string, { kind: string; caller: string; args: string | null; grant: string; security: string }>();
+    const rowRe = /\(\s*'(view|rpc)'\s*,\s*'(backend|worker)'\s*,\s*'([a-z0-9_]+)'\s*,\s*(null|'[^']*')\s*,\s*'([a-z0-9_]+)'\s*,\s*'([a-z_]+)'/g;
     for (const m of sql.matchAll(rowRe)) {
       sqlEntries.set(m[3], {
         kind: m[1],
         caller: m[2],
         args: m[4] === 'null' ? null : m[4].slice(1, -1),
         grant: m[5],
+        security: m[6],
       });
     }
     const callableNames = Object.entries(DB_CONTRACT)
@@ -75,6 +76,7 @@ describe('DB contract', () => {
       expect(sqlRow?.kind).toBe(entry.kind);
       expect(sqlRow?.caller).toBe(entry.caller);
       expect(sqlRow?.grant).toBe(entry.requiredGrant);
+      expect(sqlRow?.security).toBe(entry.securityModel);
       if (entry.kind === 'rpc') {
         expect(sqlRow?.args).toBe((entry.args ?? []).join(','));
       } else {

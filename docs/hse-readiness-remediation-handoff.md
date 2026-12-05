@@ -250,51 +250,64 @@ We recommend **Option A (Database-Native `pg_cron`)** as primary, or **Option B 
 
 Every `api` view and RPC called by the Backend (`src/`) or Evidence Worker (`worker/src/`) is now cataloged in `src/db-contract.ts` and checked by `scripts/check-db-contract.sql` (45 total objects: 10 views, 29 backend RPCs, 6 worker RPCs).
 
+### 6.1 Verification run against TEST (5 December 2026, read-only catalog query)
+
+`scripts/check-db-contract.sql` was run against the TEST project's catalog (`pg_proc`, `pg_class`, `has_function_privilege`; no writes). Result: **44/44 callable objects PRESENT and VERIFIED**. The 45th entry, `inspection_reopen`, is excluded by design: no database function exists and the route never calls one.
+
+Corrections applied while importing this work, each checked against that catalog and against the migration source in `elmasry-platform/sentriq`:
+
+- **25 entries were marked `status: 'pending'`** although the object is present on TEST with the required grant. They are now `on_test`. `pendingDbObjects()` therefore reports only `inspection_reopen`.
+- **9 argument lists were wrong** and are now the real input-argument names: `authorize`, `can_list_inspections`, `inspection_reassign`, `inspection_review_decide`, `inspection_resubmit`, `evidence_worker_report_scan` (no `p_reason`), `evidence_worker_quarantine_done` and `evidence_worker_cleanup_done` (both take `p_evidence_ids uuid[]`), `evidence_worker_cleanup` (`p_dry_run, p_limit`).
+- **11 security models were wrong** and are now the catalog value: `can_list_inspections` is `security_definer`; the seven `form_*` lifecycle RPCs, `inspection_sync` and `inspection_resubmit` are `security_invoker`; `evidence_usage` is `security_definer`.
+- The SQL check now compares **input-argument names only** (`proargtypes` length), so table-returning RPCs such as `list_my_entitlements` verify; it also compares the **security model**, which it previously selected but never checked.
+
 | Object (`api.*`) | Kind | Caller | Migration Source | `present_in_migration_source` | `present_on_test` | `signature_verified` | `grant_verified` | `real_route_verified` | `mock_tested_only` | `not_proven` |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `v_memberships` | view | backend | `202611240001` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `v_effective_permissions` | view | backend | `202611240001` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `can_list_inspections` | rpc | backend | `202611250093` | YES | NO | YES (`p_tenant_id`) | YES (`authenticated`) | NO | YES | YES |
-| `v_forms` | view | backend | `202611250058` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `v_form_versions` | view | backend | `202611250058` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `form_validate` | rpc | backend | `202611250058` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `form_create_draft` | rpc | backend | `202611250058` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `form_save_draft` | rpc | backend | `202612040001` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `form_submit_for_approval` | rpc | backend | `202611250058` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `form_return_to_draft` | rpc | backend | `202611250058` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `form_approve_publish` | rpc | backend | `202611250058` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `form_set_status` | rpc | backend | `202611250060` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `form_clone` | rpc | backend | `202611250058` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `form_version_get` | rpc | backend | `202611250058` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `form_compare_versions` | rpc | backend | `202611250058` | YES | YES | YES | YES (`authenticated`) | YES | NO | NO |
-| `v_inspections` | view | backend | `202611190001` | YES | YES | YES | YES (`authenticated`) | NO | YES | NO |
-| `v_inspection_reviews` | view | backend | `202611190001` | YES | YES | YES | YES (`authenticated`) | NO | YES | NO |
-| `v_findings` | view | backend | `202611190001` | YES | YES | YES | YES (`authenticated`) | NO | YES | NO |
-| `v_review_queue` | view | backend | `202611250070` | YES | NO | YES | YES (`authenticated`) | NO | YES | YES |
-| `v_inspection_history` | view | backend | `202611250062` | YES | NO | YES | YES (`authenticated`) | NO | YES | YES |
-| `inspection_sync` | rpc | backend | `202611250061` | YES | NO | YES (`p_ops`) | YES (`authenticated`) | NO | YES | YES |
-| `inspection_review_decide` | rpc | backend | `202611250062` | YES | NO | YES | YES (`authenticated`) | NO | YES | YES |
-| `inspection_resubmit` | rpc | backend | `202611250062` | YES | NO | YES | YES (`authenticated`) | NO | YES | YES |
-| `inspection_reassign` | rpc | backend | `202611250062` | YES | NO | YES | YES (`authenticated`) | NO | YES | YES |
-| `evidence_create_intent` | rpc | backend | `202611250068` | YES | YES (084) | YES | YES (`authenticated`) | NO | YES | YES |
-| `evidence_confirm` | rpc | backend | `202611250068` | YES | YES (084) | YES | YES (`authenticated`) | NO | YES | YES |
-| `evidence_get_status` | rpc | backend | `202611250084` | YES | YES (084) | YES | YES (`authenticated`) | NO | YES | YES |
-| `evidence_get_download` | rpc | backend | `202611250068` | YES | YES (084) | YES | YES (`authenticated`) | NO | YES | YES |
-| `evidence_discard` | rpc | backend | `202611250068` | YES | YES (084) | YES | YES (`authenticated`) | NO | YES | YES |
-| `evidence_usage` | rpc | backend | Not in repo | NO | NO | NO | NO | NO | YES | YES |
-| `evidence_get_pending` | rpc | backend | `202611250083` | YES | YES (084) | YES | YES (`authenticated`) | NO | YES | YES |
-| `evidence_worker_pending_scans` | rpc | worker | `202611250084` | YES | YES (084) | YES | YES (`sentriq_evidence_worker`) | NO | YES | YES |
-| `evidence_worker_report_scan` | rpc | worker | `202611250084` | YES | YES (084) | YES | YES (`sentriq_evidence_worker`) | NO | YES | YES |
-| `evidence_worker_quarantine` | rpc | worker | `202611250085` | YES | NO | YES | YES (`sentriq_evidence_worker`) | NO | YES | YES |
-| `evidence_worker_quarantine_done` | rpc | worker | `202611250085` | YES | NO | YES | YES (`sentriq_evidence_worker`) | NO | YES | YES |
-| `evidence_worker_cleanup` | rpc | worker | `202611250085` | YES | NO | YES | YES (`sentriq_evidence_worker`) | NO | YES | YES |
-| `evidence_worker_cleanup_done` | rpc | worker | `202611250085` | YES | NO | YES | YES (`sentriq_evidence_worker`) | NO | YES | YES |
-| `v_schedules` | view | backend | `202611250069` | YES | NO | YES | YES (`authenticated`) | NO | YES | YES |
-| `v_occurrences` | view | backend | `202611250069` | YES | NO | YES | YES (`authenticated`) | NO | YES | YES |
-| `schedule_create` | rpc | backend | `202611250069` | YES | NO | YES | YES (`authenticated`) | NO | YES | YES |
-| `schedule_cancel` | rpc | backend | `202611250069` | YES | NO | YES | YES (`authenticated`) | NO | YES | YES |
-| `schedule_reassign` | rpc | backend | `202611250069` | YES | NO | YES | YES (`authenticated`) | NO | YES | YES |
-| `schedule_upgrade` | rpc | backend | `202611250069` | YES | NO | YES | YES (`authenticated`) | NO | YES | YES |
+| `v_memberships` | view | backend | `earlier` | YES | YES | YES | YES | YES | NO | NO |
+| `list_my_entitlements` | rpc | backend | `earlier` | YES | YES | YES (`p_tenant_id`) | YES | YES | NO | NO |
+| `authorize` | rpc | backend | `earlier` | YES | YES | YES (`p_tenant_id,p_permission_key,p_action,p_site_id,p_org_unit_id,p_task_kind,p_task_id`) | YES | YES | NO | NO |
+| `can_list_inspections` | rpc | backend | `093` | YES | YES | YES (`p_tenant_id,p_site_id`) | YES | NO | YES | NO |
+| `form_validate` | rpc | backend | `058` | YES | YES | YES (`p_tenant_id,p_title,p_languages,p_definition`) | YES | YES | NO | NO |
+| `form_create_draft` | rpc | backend | `058` | YES | YES | YES (`p_tenant_id,p_title,p_category,p_definition,p_languages`) | YES | YES | NO | NO |
+| `form_save_draft` | rpc | backend | `058` | YES | YES | YES (`p_id,p_expected_revision,p_title,p_category,p_definition,p_languages`) | YES | YES | NO | NO |
+| `form_submit_for_approval` | rpc | backend | `058` | YES | YES | YES (`p_id,p_expected_revision,p_change_note`) | YES | YES | NO | NO |
+| `form_return_to_draft` | rpc | backend | `058` | YES | YES | YES (`p_id,p_expected_revision,p_reason`) | YES | YES | NO | NO |
+| `form_approve_publish` | rpc | backend | `058` | YES | YES | YES (`p_id,p_expected_revision`) | YES | YES | NO | NO |
+| `form_set_status` | rpc | backend | `058` | YES | YES | YES (`p_id,p_expected_revision,p_status,p_reason`) | YES | YES | NO | NO |
+| `form_clone` | rpc | backend | `058` | YES | YES | YES (`p_id,p_title`) | YES | YES | NO | NO |
+| `form_compare_versions` | rpc | backend | `058` | YES | YES | YES (`p_id,p_from,p_to`) | YES | YES | NO | NO |
+| `form_version_get` | rpc | backend | `058` | YES | YES | YES (`p_template_id,p_version`) | YES | YES | NO | NO |
+| `v_forms` | view | backend | `058` | YES | YES | YES | YES | YES | NO | NO |
+| `v_form_versions` | view | backend | `058` | YES | YES | YES | YES | YES | NO | NO |
+| `v_inspections` | view | backend | `earlier (M0001)` | YES | YES | YES | YES | NO | YES | NO |
+| `v_inspection_reviews` | view | backend | `earlier (M0001)` | YES | YES | YES | YES | NO | YES | NO |
+| `v_findings` | view | backend | `earlier (M0001)` | YES | YES | YES | YES | NO | YES | NO |
+| `v_review_queue` | view | backend | `070 (local draft)` | YES | YES | YES | YES | NO | YES | YES |
+| `v_inspection_history` | view | backend | `062 (M04)` | YES | YES | YES | YES | NO | YES | YES |
+| `inspection_reassign` | rpc | backend | `062 (M04)` | YES | YES | YES (`p_id,p_expected_revision,p_membership_id`) | YES | NO | YES | YES |
+| `inspection_sync` | rpc | backend | `061 (M03)` | YES | YES | YES (`p_ops`) | YES | NO | YES | YES |
+| `inspection_review_decide` | rpc | backend | `062 (M04)` | YES | YES | YES (`p_id,p_expected_revision,p_decision,p_reason,p_flagged_question_ids`) | YES | NO | YES | YES |
+| `inspection_resubmit` | rpc | backend | `062 (M04)` | YES | YES | YES (`p_id,p_expected_revision,p_reply`) | YES | NO | YES | YES |
+| `inspection_reopen` | rpc | backend | `none in 060-070 (route answers 501, no call made)` | NO | NO | NO | NO | NO | YES | YES |
+| `evidence_discard` | rpc | backend | `068` | YES | YES | YES (`p_tenant_id,p_evidence_id`) | YES | NO | YES | YES |
+| `evidence_create_intent` | rpc | backend | `063 (M05)` | YES | YES | YES (`p_tenant_id,p_linked_type,p_linked_id,p_file_name,p_mime_type,p_size_bytes,p_original_sha256,p_supersedes,p_client_request_id`) | YES | NO | YES | YES |
+| `evidence_confirm` | rpc | backend | `063 (M05)` | YES | YES | YES (`p_tenant_id,p_evidence_id,p_sha256`) | YES | NO | YES | YES |
+| `evidence_get_status` | rpc | backend | `084` | YES | YES | YES (`p_tenant_id,p_evidence_id`) | YES | NO | YES | YES |
+| `evidence_get_download` | rpc | backend | `063 (M05)` | YES | YES | YES (`p_tenant_id,p_evidence_id`) | YES | NO | YES | YES |
+| `evidence_usage` | rpc | backend | `none yet (DE redraft, user token; Backend calls it only when evidenceFlags.usageRpc is on)` | NO | YES | NO | NO | NO | YES | YES |
+| `evidence_get_pending` | rpc | backend | `DE draft 083 (not applied anywhere; used only when evidenceFlags.contentCheck is on)` | YES | YES | YES (`p_tenant_id,p_evidence_id`) | YES | NO | YES | YES |
+| `evidence_worker_pending_scans` | rpc | worker | `084` | YES | YES | YES (`p_limit`) | YES | NO | YES | YES |
+| `evidence_worker_report_scan` | rpc | worker | `084` | YES | YES | YES (`p_tenant_id,p_evidence_id,p_state,p_sha256,p_size_bytes,p_detected_mime,p_object_id,p_object_etag`) | YES | NO | YES | YES |
+| `evidence_worker_quarantine` | rpc | worker | `085` | YES | YES | YES (`p_limit`) | YES | NO | YES | YES |
+| `evidence_worker_quarantine_done` | rpc | worker | `085` | YES | YES | YES (`p_evidence_ids`) | YES | NO | YES | YES |
+| `evidence_worker_cleanup` | rpc | worker | `085` | YES | YES | YES (`p_dry_run,p_limit`) | YES | NO | YES | YES |
+| `evidence_worker_cleanup_done` | rpc | worker | `085` | YES | YES | YES (`p_evidence_ids`) | YES | NO | YES | YES |
+| `v_schedules` | view | backend | `069 (local draft)` | YES | YES | YES | YES | NO | YES | YES |
+| `v_occurrences` | view | backend | `069 (local draft)` | YES | YES | YES | YES | NO | YES | YES |
+| `schedule_create` | rpc | backend | `069 (local draft)` | YES | YES | YES (`p_tenant_id,p_site_id,p_template_id,p_title,p_frequency,p_interval,p_start_date,p_end_date,p_timezone,p_due_after_days,p_inspector_membership_id,p_reviewer_membership_id`) | YES | NO | YES | YES |
+| `schedule_cancel` | rpc | backend | `069 (local draft)` | YES | YES | YES (`p_id,p_expected_revision,p_reason`) | YES | NO | YES | YES |
+| `schedule_reassign` | rpc | backend | `069 (local draft)` | YES | YES | YES (`p_id,p_expected_revision,p_membership_id`) | YES | NO | YES | YES |
+| `schedule_upgrade` | rpc | backend | `069 (local draft)` | YES | YES | YES (`p_id,p_expected_revision`) | YES | NO | YES | YES |
 
 ---
 

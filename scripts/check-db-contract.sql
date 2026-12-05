@@ -7,20 +7,20 @@ with expected(kind, caller, name, expected_args, required_grant, expected_securi
     -- IAM / Capabilities (Backend)
     ('view', 'backend', 'v_memberships',                    null, 'authenticated',           'security_invoker', 'earlier'),
     ('rpc',  'backend', 'list_my_entitlements',             'p_tenant_id', 'authenticated',  'security_definer', 'earlier'),
-    ('rpc',  'backend', 'authorize',                        'p_tenant_id,p_action_key,p_site_id', 'authenticated', 'security_definer', 'earlier'),
-    ('rpc',  'backend', 'can_list_inspections',             'p_tenant_id', 'authenticated',  'security_invoker', '093'),
+    ('rpc',  'backend', 'authorize',                        'p_tenant_id,p_permission_key,p_action,p_site_id,p_org_unit_id,p_task_kind,p_task_id', 'authenticated', 'security_definer', 'earlier'),
+    ('rpc',  'backend', 'can_list_inspections',             'p_tenant_id,p_site_id', 'authenticated',  'security_definer', '093'),
 
     -- Forms (Backend)
     ('view', 'backend', 'v_forms',                          null, 'authenticated',           'security_invoker', '058'),
     ('view', 'backend', 'v_form_versions',                  null, 'authenticated',           'security_invoker', '058'),
     ('rpc',  'backend', 'form_validate',                    'p_tenant_id,p_title,p_languages,p_definition', 'authenticated', 'security_invoker', '058'),
-    ('rpc',  'backend', 'form_create_draft',                'p_tenant_id,p_title,p_category,p_definition,p_languages', 'authenticated', 'security_definer', '058'),
-    ('rpc',  'backend', 'form_save_draft',                  'p_id,p_expected_revision,p_title,p_category,p_definition,p_languages', 'authenticated', 'security_definer', '058'),
-    ('rpc',  'backend', 'form_submit_for_approval',         'p_id,p_expected_revision,p_change_note', 'authenticated', 'security_definer', '058'),
-    ('rpc',  'backend', 'form_return_to_draft',             'p_id,p_expected_revision,p_reason', 'authenticated', 'security_definer', '058'),
-    ('rpc',  'backend', 'form_approve_publish',             'p_id,p_expected_revision', 'authenticated', 'security_definer', '058'),
-    ('rpc',  'backend', 'form_set_status',                  'p_id,p_expected_revision,p_status,p_reason', 'authenticated', 'security_definer', '058'),
-    ('rpc',  'backend', 'form_clone',                       'p_id,p_title', 'authenticated', 'security_definer', '058'),
+    ('rpc',  'backend', 'form_create_draft',                'p_tenant_id,p_title,p_category,p_definition,p_languages', 'authenticated', 'security_invoker', '058'),
+    ('rpc',  'backend', 'form_save_draft',                  'p_id,p_expected_revision,p_title,p_category,p_definition,p_languages', 'authenticated', 'security_invoker', '058'),
+    ('rpc',  'backend', 'form_submit_for_approval',         'p_id,p_expected_revision,p_change_note', 'authenticated', 'security_invoker', '058'),
+    ('rpc',  'backend', 'form_return_to_draft',             'p_id,p_expected_revision,p_reason', 'authenticated', 'security_invoker', '058'),
+    ('rpc',  'backend', 'form_approve_publish',             'p_id,p_expected_revision', 'authenticated', 'security_invoker', '058'),
+    ('rpc',  'backend', 'form_set_status',                  'p_id,p_expected_revision,p_status,p_reason', 'authenticated', 'security_invoker', '058'),
+    ('rpc',  'backend', 'form_clone',                       'p_id,p_title', 'authenticated', 'security_invoker', '058'),
     ('rpc',  'backend', 'form_version_get',                 'p_template_id,p_version', 'authenticated', 'security_invoker', '058'),
     ('rpc',  'backend', 'form_compare_versions',            'p_id,p_from,p_to', 'authenticated', 'security_invoker', '058'),
 
@@ -30,10 +30,10 @@ with expected(kind, caller, name, expected_args, required_grant, expected_securi
     ('view', 'backend', 'v_findings',                       null, 'authenticated',           'security_invoker', 'earlier (M0001)'),
     ('view', 'backend', 'v_review_queue',                   null, 'authenticated',           'security_invoker', '070 (local draft)'),
     ('view', 'backend', 'v_inspection_history',             null, 'authenticated',           'security_invoker', '062 (M04)'),
-    ('rpc',  'backend', 'inspection_sync',                  'p_ops', 'authenticated',        'security_definer', '061 (M03)'),
-    ('rpc',  'backend', 'inspection_review_decide',         'p_inspection_id,p_expected_revision,p_decision,p_reason,p_flagged_question_ids', 'authenticated', 'security_definer', '062 (M04)'),
-    ('rpc',  'backend', 'inspection_resubmit',              'p_inspection_id,p_expected_revision,p_reply', 'authenticated', 'security_definer', '062 (M04)'),
-    ('rpc',  'backend', 'inspection_reassign',              'p_inspection_id,p_expected_revision,p_membership_id', 'authenticated', 'security_definer', '062 (M04)'),
+    ('rpc',  'backend', 'inspection_sync',                  'p_ops', 'authenticated',        'security_invoker', '061 (M03)'),
+    ('rpc',  'backend', 'inspection_review_decide',         'p_id,p_expected_revision,p_decision,p_reason,p_flagged_question_ids', 'authenticated', 'security_definer', '062 (M04)'),
+    ('rpc',  'backend', 'inspection_resubmit',              'p_id,p_expected_revision,p_reply', 'authenticated', 'security_invoker', '062 (M04)'),
+    ('rpc',  'backend', 'inspection_reassign',              'p_id,p_expected_revision,p_membership_id', 'authenticated', 'security_definer', '062 (M04)'),
 
     -- Evidence (Backend)
     ('rpc',  'backend', 'evidence_create_intent',           'p_tenant_id,p_linked_type,p_linked_id,p_file_name,p_mime_type,p_size_bytes,p_original_sha256,p_supersedes,p_client_request_id', 'authenticated', 'security_definer', '063 (M05)'),
@@ -41,16 +41,16 @@ with expected(kind, caller, name, expected_args, required_grant, expected_securi
     ('rpc',  'backend', 'evidence_get_status',              'p_tenant_id,p_evidence_id', 'authenticated', 'security_definer', '084'),
     ('rpc',  'backend', 'evidence_get_download',            'p_tenant_id,p_evidence_id', 'authenticated', 'security_definer', '063 (M05)'),
     ('rpc',  'backend', 'evidence_discard',                 'p_tenant_id,p_evidence_id', 'authenticated', 'security_definer', '068'),
-    ('rpc',  'backend', 'evidence_usage',                   'p_tenant_id,p_linked_type,p_linked_id,p_supersedes', 'authenticated', 'unverified', 'none yet'),
+    ('rpc',  'backend', 'evidence_usage',                   'p_tenant_id,p_linked_type,p_linked_id,p_supersedes', 'authenticated', 'security_definer', 'none yet'),
     ('rpc',  'backend', 'evidence_get_pending',             'p_tenant_id,p_evidence_id', 'authenticated', 'security_definer', 'DE draft 083'),
 
     -- Evidence Worker RPCs (Worker)
     ('rpc',  'worker',  'evidence_worker_pending_scans',    'p_limit', 'sentriq_evidence_worker', 'security_definer', '084'),
-    ('rpc',  'worker',  'evidence_worker_report_scan',      'p_tenant_id,p_evidence_id,p_state,p_sha256,p_size_bytes,p_detected_mime,p_object_id,p_object_etag,p_reason', 'sentriq_evidence_worker', 'security_definer', '084'),
+    ('rpc',  'worker',  'evidence_worker_report_scan',      'p_tenant_id,p_evidence_id,p_state,p_sha256,p_size_bytes,p_detected_mime,p_object_id,p_object_etag', 'sentriq_evidence_worker', 'security_definer', '084'),
     ('rpc',  'worker',  'evidence_worker_quarantine',       'p_limit', 'sentriq_evidence_worker', 'security_definer', '085'),
-    ('rpc',  'worker',  'evidence_worker_quarantine_done',  'p_tenant_id,p_evidence_id,p_quarantine_key', 'sentriq_evidence_worker', 'security_definer', '085'),
-    ('rpc',  'worker',  'evidence_worker_cleanup',          'p_limit,p_dry_run', 'sentriq_evidence_worker', 'security_definer', '085'),
-    ('rpc',  'worker',  'evidence_worker_cleanup_done',     'p_tenant_id,p_evidence_id,p_deleted_object_id', 'sentriq_evidence_worker', 'security_definer', '085'),
+    ('rpc',  'worker',  'evidence_worker_quarantine_done',  'p_evidence_ids', 'sentriq_evidence_worker', 'security_definer', '085'),
+    ('rpc',  'worker',  'evidence_worker_cleanup',          'p_dry_run,p_limit', 'sentriq_evidence_worker', 'security_definer', '085'),
+    ('rpc',  'worker',  'evidence_worker_cleanup_done',     'p_evidence_ids', 'sentriq_evidence_worker', 'security_definer', '085'),
 
     -- Schedules (Backend)
     ('view', 'backend', 'v_schedules',                      null, 'authenticated',           'security_invoker', '069 (local draft)'),
@@ -73,7 +73,7 @@ found_rpcs as (
   select
     p.proname as name,
     pg_get_function_identity_arguments(p.oid) as args,
-    array_to_string(p.proargnames, ',') as arg_names,
+    array_to_string(p.proargnames[1:coalesce(array_length(p.proargtypes, 1), 0)], ',') as arg_names,
     case when p.prosecdef then 'security_definer' else 'security_invoker' end as actual_security,
     has_function_privilege('authenticated', p.oid, 'EXECUTE') as auth_exec,
     case
@@ -101,6 +101,7 @@ select
     when e.kind = 'rpc' and r.name is not null then
       case
         when (e.expected_args is null or r.arg_names = e.expected_args)
+         and (e.expected_security = 'unverified' or r.actual_security = e.expected_security)
          and (e.required_grant = 'authenticated' and r.auth_exec or e.required_grant = 'sentriq_evidence_worker' and r.worker_exec)
         then 'VERIFIED'
         else 'DRIFT'
