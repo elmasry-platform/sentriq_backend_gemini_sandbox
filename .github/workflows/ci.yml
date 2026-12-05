@@ -6,6 +6,7 @@ on:
       - main
       - 'staging/**'
       - 'instinct/**'
+      - 'gemini/**'
       - 'feat/**'
       - 'fix/**'
       - 'perf/**'
@@ -35,7 +36,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Unit & HTTP pipeline tests (mocked Supabase)
+      - name: Static DB contract check
+        run: node scripts/check-db-contract.mjs --static
+
+      - name: Unit & HTTP pipeline tests (mocked & in-process integration)
         run: npm test -- --ci --runInBand
 
       - name: E2E tests (mocked Supabase)
