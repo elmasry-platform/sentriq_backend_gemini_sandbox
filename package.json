@@ -1,0 +1,17 @@
+{
+  "name": "sentriq-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "prototype",
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=sentriq-ux-prototype",
+    "build": "npm run build --workspace=sentriq-ux-prototype",
+    "start": "npm run start --workspace=sentriq-ux-prototype",
+    "lint": "npm run typecheck --workspace=sentriq-ux-prototype",
+    "test": "npm test --workspace=sentriq-ux-prototype"
+  }
+}
