@@ -1,65 +1,81 @@
-# SENTRIQ Backend
+# SENTRIQ MVP
 
-Trusted API server for the SENTRIQ platform (QHSE/HSE enterprise ERP). NestJS + TypeScript, deployed to Vercel for staging.
+One repository with the three parts of SENTRIQ (portal, API, database), taken from the three `main` branches and put together so the product runs end to end.
 
-## Architecture
+| Part | Directory | Source repository | `main` commit |
+|---|---|---|---|
+| Portal (Next.js) | `frontend/` | `elmasry-platform/sentriq_ui_prod` | `8ad71616efbe49f1ebb6908bd51d67b3785d76f9` (13 Dec 2026) |
+| API (NestJS) | `backend/` | `elmasry-platform/sentriq_backend` | `019fea8018a75beb57ab6c842bd0522d6172dcaf` (13 Dec 2026) |
+| Database (Supabase) | `database/` | `elmasry-platform/sentriq` | `d8eba18109fe963a5b91028e33f3cad75f680f63` (11 Dec 2026) |
 
-```
-UI (sentriq_ui)  ──Bearer JWT──▶  sentriq_backend  ──user JWT──▶  Supabase PostgREST (recovera)
-                                      │                              api.v_memberships, api.authorize,
-                                      ▼                              api.list_my_entitlements, …
-                              Supabase Auth GET /auth/v1/user
-                              (token verification)
-```
+Every file is a copy of those commits. Nothing was rewritten. The only difference is that build and QA scaffolding was left out, listed file by file in [docs/MVP.md](docs/MVP.md).
 
-The backend is a **thin, audited layer over the database**, not a second authorization system:
+## What the MVP covers
 
-- **Authentication**: the caller's Supabase access token is verified against Supabase Auth (`GET /auth/v1/user`) using the public anon key. This works for legacy and signing-key projects alike and keeps verification at the identity provider.
-- **Authorization stays in the database**: every PostgREST call forwards the *caller's own token*, so `auth.uid()`, RLS policies, and the audited `api.*` RPC guards decide access. The backend never uses the service-role key, never bypasses RLS, and never trusts a browser-supplied tenant or actor id.
-- **Schema profile**: PostgREST requests select the `api` schema via `Accept-Profile` / `Content-Profile` headers. The `private` schema is never touched.
+The HSE core flow, end to end:
 
-## Endpoints
+1. Sign in with Supabase Auth (`/portal/login`) and accept an invitation (`/portal/accept`).
+2. Company setup: owner, subowner, admin, invitations, access (`/portal/owner`, `/portal/subowner`, `/portal/admin`).
+3. Form templates: build, publish, version, retire (`/portal/forms`).
+4. Inspections: schedule, start, sync answers, submit, review, reassign (`/portal/inspections`).
+5. Findings and actions: derived findings, assignment, close (`/portal/findings`, `/portal/actions`).
+6. Evidence: upload intent, confirm, download (`/v1/evidence`).
+7. Dashboard and reports with CSV export (`/portal/dashboard`, `/portal/reports`).
+8. Platform operator screens (`/portal/superadmin`).
 
-| Endpoint | Auth | Description |
-|---|---|---|
-| `GET /health` | none | Liveness probe. |
-| `GET /v1/me/capabilities?tenantId=<uuid>` | Bearer | Caller profile for one tenant: identity, membership (management level, status, site access, functional roles from `api.v_memberships`), and module/feature entitlements for Company Superadmins (`api.list_my_entitlements`). `membership: null` when the caller is not a member. The UI uses this to build menus; the database still enforces everything. |
-| `POST /v1/authorize` | Bearer | Passthrough to the audited `api.authorize` RPC: `{tenantId, permissionKey, action, siteId?, orgUnitId?, taskKind?, taskId?}` → `{allowed: boolean}`. For per-action UI checks; the decision is computed by the database at call time. |
+## Run it locally
 
-Errors: `401` missing/invalid token, `400` invalid input, `502 database_error:<code>` when PostgREST rejects the call (e.g. `PGRST106` while the hosted project does not expose the `api` schema yet).
+Needs Node 22, npm, pnpm 12, Docker and the Supabase CLI.
 
-## Configuration
-
-All configuration is environment variables (see `.env.example`):
-
-| Variable | Purpose |
-|---|---|
-| `SUPABASE_URL` | `https://<ref>.supabase.co` of the target project (staging: recovera). |
-| `SUPABASE_ANON_KEY` | Public anon/publishable key. The service-role key must **never** be configured here. |
-| `PORT` | Listen port for local development (default 3000). Not used on Vercel. |
-
-## Local development
+### 1. Database
 
 ```bash
-npm ci
-cp .env.example .env   # fill in the recovera values
-npm run build && npm start
-npm run lint
-npm test               # unit tests (Supabase mocked)
-npm run test:e2e       # HTTP-level tests (Supabase mocked)
+cd database
+supabase start
+supabase db reset
 ```
 
-## Deployment
+`supabase db reset` applies the 123 migrations in filename order. `supabase status` prints the local API URL and the anon key used below. The migrations need the Supabase stack (auth, storage, extensions), not a plain Postgres.
 
-- **Staging**: Vercel project `sentriq-backend-staging`. The only Vercel-specific file is `api/index.ts` (serverless adapter) plus `vercel.json`; all configuration is environment variables.
+### 2. API
 
-## Prerequisites on the Supabase project
+```bash
+cd backend
+npm ci
+cp .env.example .env     # SUPABASE_URL and SUPABASE_ANON_KEY from `supabase status`, PORT=3001
+npm run build
+npm start
+curl http://localhost:3001/health
+```
 
-The hosted project must expose the `api` schema through PostgREST (Settings → API → exposed schemas), matching `supabase/config.toml` in the database repo (`api`, `core`, `iam`, `hse`, `audit`; `private` stays unexposed). Until then, `/v1/*` endpoints return `502 database_error:PGRST106`.
+### 3. Portal
 
-## CI
+```bash
+cd frontend
+pnpm install --frozen-lockfile
+cp .env.example .env.local   # the three NEXT_PUBLIC_* values, NEXT_PUBLIC_BACKEND_URL=http://localhost:3001
+pnpm dev
+```
 
-GitHub Actions (`.github/workflows/ci.yml`): lint, unit tests, e2e tests, and a production build on every push and PR.
+Open http://localhost:3000/portal/login. The API allows the browser origin `http://localhost:3000` in development (`backend/src/cors.ts`); any other origin has to be listed in `CORS_ALLOWED_ORIGINS`.
 
-## Docs
-See [docs/README.md](docs/README.md) for the index (route contract, sync and evidence rules, draft TEST apply plans).
+## Checks
+
+All of these were run against this tree:
+
+| Part | Command | Result |
+|---|---|---|
+| API | `npm run lint` | clean |
+| API | `npm run build` | clean |
+| API | `npm test` | 771 passed, 5 skipped |
+| API | `npm run test:e2e` | 12 passed |
+| API | `node scripts/check-db-contract.mjs --static` | pass, 54 objects |
+| Portal | `pnpm typecheck` | clean |
+| Portal | `pnpm test` | 223 passed, 1 skipped |
+| Portal | `pnpm build` | 21 routes prerendered |
+
+The database was not applied here: this machine has no Docker and no Supabase CLI. The migration chain was checked statically instead: all 54 objects in `backend/src/db-contract.ts` exist in `database/supabase/migrations`.
+
+## Out of scope
+
+No deploy pipeline, no CI workflow, no staging e2e journey, no seed users, no evidence worker run. `backend/worker` (the evidence scan and cleanup program) is in the tree but needs its own database role and storage token before it can run. Details in [docs/MVP.md](docs/MVP.md).
