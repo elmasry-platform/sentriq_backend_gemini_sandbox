@@ -1,24 +1,16 @@
 import { PHASE_PRODUCTION_BUILD } from "next/constants.js"
-import { assertPublicEnv, missingPublicEnv } from "./lib/portal/env-check.mjs"
+import { assertPublicEnv } from "./lib/portal/env-check.mjs"
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "standalone",
+  output: "export",
   images: {
     unoptimized: true,
   },
+  // Response headers live in public/_headers (Cloudflare Pages); headers() is ignored on a static export.
 }
 
 export default (phase) => {
-  if (phase === PHASE_PRODUCTION_BUILD) {
-    if (process.env.STRICT_PUBLIC_ENV === "1") {
-      assertPublicEnv(process.env)
-    } else {
-      const missing = missingPublicEnv(process.env)
-      if (missing.length > 0) {
-        console.warn(`[SENTRIQ] Missing public environment variables: ${missing.join(", ")}`)
-      }
-    }
-  }
+  if (phase === PHASE_PRODUCTION_BUILD) assertPublicEnv(process.env)
   return nextConfig
 }

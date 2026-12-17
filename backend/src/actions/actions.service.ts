@@ -1,6 +1,8 @@
 import { BadGatewayException, BadRequestException, ConflictException, ForbiddenException, HttpException, Injectable, Logger, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { BusyException, DatabaseTimeoutException, isDbTimeout, isLockTimeout, normalizePostgrestError, PostgrestError, PostgrestService } from '../supabase/postgrest.service';
-import { ActionCommentDto, CreateActionDto, ListActionsQuery, UpdateActionDto } from './dto';
+import { ActionCommentDto, ActionTransitionDto, CreateActionDto, ListActionsQuery, UpdateActionDto } from './dto';
+import { DB_ERROR_CODES, mapDbError } from '../common/db-errors';
+import { field, pick, withoutKeys } from '../common/row';
 
 /** One row of api.v_actions, named exactly as the view names it. */
 export interface ActionRow {
@@ -24,6 +26,69 @@ export interface ActionRow {
 }
 
 /** One row of api.v_action_updates: the status history private.record_action_status keeps, plus any comment. */
+/**
+ * CONTRACT §5.4's action summary. The portal-era row is a subset: `title` is the English title, `priority` is the
+ * register's priority, and `ownerId` is the assignee of a row written before the journey columns existed. A null here
+ * means the database has no value for it, never that the mapper dropped it.
+ */
+export interface ActionSummaryDto {
+  id: string | null;
+  companyId: string | null;
+  code: string | null;
+  titleEn: string | null;
+  titleAr: string | null;
+  priority: string | null;
+  status: string | null;
+  siteId: string | null;
+  siteName: string | null;
+  assigneeId: string | null;
+  assigneeName: string | null;
+  reviewerId: string | null;
+  reviewerName: string | null;
+  sourceFindingCode: string | null;
+  sourceInspectionCode: string | null;
+  dueDate: string | null;
+  revision: number | null;
+  lastReturnReason: string | null;
+}
+
+/**
+ * The response an action route answers: the view row as it was (title, description, ownerMembershipId, closureDueAt, ...)
+ * with the contracted journey keys added beside it, so both shapes are readable and nothing is renamed or removed.
+ */
+const ACTION_JOURNEY_COLUMNS = ['code', 'title_ar', 'scope_description_ar', 'assignee_id', 'assignee_name', 'reviewer_id', 'reviewer_name',
+  'created_date', 'response_due_date', 'due_date', 'closed_date', 'last_return_reason', 'source_finding_code', 'source_inspection_code',
+  'facility_area', 'site_name'] as const;
+
+export function actionResponseDto(row: Record<string, unknown>): ActionSummaryDto & Record<string, unknown> {
+  return { ...withoutKeys(row, ACTION_JOURNEY_COLUMNS), ...actionSummaryDto(row) };
+}
+
+export function actionSummaryDto(row: Record<string, unknown>): ActionSummaryDto {
+  const revision = pick<number>(row, 'revision');
+  return {
+    id: field(row, 'id'),
+    companyId: field(row, 'workspaceId', 'workspace_id', 'companyId'),
+    code: field(row, 'code'),
+    titleEn: field(row, 'title_en', 'titleEn', 'title'),
+    titleAr: field(row, 'title_ar', 'titleAr'),
+    priority: field(row, 'priority'),
+    status: field(row, 'status'),
+    siteId: field(row, 'site_id', 'siteId'),
+    siteName: field(row, 'site_name', 'siteName'),
+    // A pre-journey row stores its assignee as the owner membership's user id; the journey column is the membership.
+    assigneeId: field(row, 'assignee_id', 'assigneeId', 'ownerId'),
+    assigneeName: field(row, 'assignee_name', 'assigneeName'),
+    reviewerId: field(row, 'reviewer_id', 'reviewerId'),
+    reviewerName: field(row, 'reviewer_name', 'reviewerName'),
+    sourceFindingCode: field(row, 'source_finding_code', 'sourceFindingCode'),
+    sourceInspectionCode: field(row, 'source_inspection_code', 'sourceInspectionCode'),
+    dueDate: field(row, 'due_date', 'dueDate', 'closureDueAt'),
+    revision: revision === undefined ? null : Number(revision),
+    lastReturnReason: field(row, 'last_return_reason', 'lastReturnReason'),
+  };
+}
+
 export interface ActionUpdateRow {
   id: string;
   workspaceId: string;
@@ -57,7 +122,7 @@ export class ActionsService {
   private readonly logger = new Logger(ActionsService.name);
   constructor(private readonly pg: PostgrestService) {}
 
-  async list(accessToken: string, q: ListActionsQuery, userId?: string): Promise<ActionRow[]> {
+  async list(accessToken: string, q: ListActionsQuery, userId?: string): Promise<Array<ActionSummaryDto & Record<string, unknown>>> {
     const query: Record<string, string> = {
       workspaceId: `eq.${q.tenantId}`,
       select: '*',
@@ -68,6 +133,14 @@ export class ActionsService {
     if (q.inspectionId) query.inspectionId = `eq.${q.inspectionId}`;
     if (q.findingId) query.findingId = `eq.${q.findingId}`;
     if (q.status) query.status = `eq.${q.status}`;
+    if (q.siteId) query.siteId = `eq.${q.siteId}`;
+    if (q.priority) query.priority = `eq.${q.priority}`;
+    // CONTRACT §5.4: the register's "overdue" tab and its search box.
+    if (q.overdue === 'true') query.closureDueAt = `lt.${new Date().toISOString().slice(0, 10)}`;
+    if (q.q && q.q.trim()) {
+      const like = `*${q.q.trim().replace(/[*,()"]/g, '')}*`;
+      query.or = `(title.ilike.${like},description.ilike.${like})`;
+    }
     // mine=true narrows to the caller's own assignments; the owner column is the membership id, so the
     // caller's membership is resolved first. RLS still decides whether the row is visible at all.
     if (q.mine === 'true') {
@@ -75,16 +148,16 @@ export class ActionsService {
       if (!membershipId) return [];
       query.ownerMembershipId = `eq.${membershipId}`;
     }
-    const rows = await this.run(this.pg.select<ActionRow[]>('v_actions', query, accessToken));
-    return Array.isArray(rows) ? rows : [];
+    const rows = await this.run(this.pg.select<Record<string, unknown>[]>('v_actions', query, accessToken));
+    return (Array.isArray(rows) ? rows : []).map(actionResponseDto);
   }
 
-  async get(accessToken: string, tenantId: string, id: string): Promise<ActionRow> {
-    const rows = await this.run(this.pg.select<ActionRow[]>('v_actions', { workspaceId: `eq.${tenantId}`, id: `eq.${id}`, select: '*', limit: '1' }, accessToken));
+  async get(accessToken: string, tenantId: string, id: string): Promise<ActionSummaryDto & Record<string, unknown>> {
+    const rows = await this.run(this.pg.select<Record<string, unknown>[]>('v_actions', { workspaceId: `eq.${tenantId}`, id: `eq.${id}`, select: '*', limit: '1' }, accessToken));
     const row = Array.isArray(rows) ? rows[0] : undefined;
     // An action the caller may not read and an action that does not exist give the same answer, on purpose.
     if (!row) throw new NotFoundException({ code: 'action_not_found' });
-    return row;
+    return actionResponseDto(row);
   }
 
   async updates(accessToken: string, tenantId: string, id: string): Promise<ActionUpdateRow[]> {
@@ -92,7 +165,36 @@ export class ActionsService {
     return Array.isArray(rows) ? rows : [];
   }
 
-  async create(accessToken: string, d: CreateActionDto): Promise<{ id: string }> {
+  /**
+   * POST /v1/actions. With the assignee/reviewer pair this is the journey's create (api.hse_action_create, which raises
+   * assignee_equals_reviewer and due_date_in_past itself); without it the legacy owner shape is used unchanged.
+   */
+  async create(accessToken: string, d: CreateActionDto): Promise<{ id: string; code?: string }> {
+    if (d.assigneeId || d.reviewerId) {
+      if (!d.assigneeId || !d.reviewerId || !d.dueDate || !d.scopeDescriptionEn || !d.priority) {
+        throw new BadRequestException({ code: 'validation_failed' });
+      }
+      if (d.assigneeId === d.reviewerId) throw new BadRequestException({ code: 'assignee_equals_reviewer' });
+      const created = await this.run(
+        this.pg.rpcSingle<Record<string, unknown> | string>('hse_action_create', {
+          p_finding: d.findingId,
+          p_title_en: d.titleEn?.trim() || d.scopeDescriptionEn.trim().slice(0, 200),
+          p_title_ar: d.titleAr?.trim() || d.titleEn?.trim() || d.scopeDescriptionEn.trim().slice(0, 200),
+          p_scope_en: d.scopeDescriptionEn.trim(),
+          p_priority: d.priority,
+          p_assignee: d.assigneeId,
+          p_reviewer: d.reviewerId,
+          p_due_date: d.dueDate,
+        }, accessToken),
+      );
+      const row = (Array.isArray(created) ? created[0] : created) as Record<string, unknown> | string | null;
+      if (typeof row === 'string') return { id: row };
+      const id = row && typeof row === 'object' ? (row.id as string | undefined) : undefined;
+      const code = row && typeof row === 'object' ? (row.code as string | undefined) : undefined;
+      if (!id) throw new BadGatewayException('database_error');
+      return { id, code };
+    }
+    if (!d.ownerMembershipId || !d.tenantId) throw new BadRequestException({ code: 'validation_failed' });
     const id = await this.run(this.pg.rpcSingle<string>('action_create', {
       p_tenant_id: d.tenantId,
       p_finding_id: d.findingId,
@@ -121,6 +223,29 @@ export class ActionsService {
     }, accessToken));
     if (typeof revision !== 'number') throw new BadGatewayException('database_error');
     return { revision };
+  }
+
+  /** POST /v1/actions/:id/transitions - the only writer of the lifecycle (api.hse_action_transition, SCHEMA §3.2). */
+  async transition(accessToken: string, id: string, d: ActionTransitionDto): Promise<ActionRow> {
+    if (d.to === 'in_progress' && d.reason !== undefined && d.reason.trim().length > 0 && d.reason.trim().length < 5) {
+      throw new BadRequestException({ code: 'reason_required' });
+    }
+    await this.run(
+      this.pg.rpcSingle<null>('hse_action_transition', {
+        p_action: id,
+        p_to: d.to,
+        p_note: d.note?.trim() || null,
+        p_reason: d.reason?.trim() || null,
+        p_attach_evidence: d.attachEvidence === true,
+        p_revision: d.revision,
+      }, accessToken),
+    );
+    const rows = await this.run(
+      this.pg.select<ActionRow[]>('v_actions', { id: `eq.${id}`, select: '*', limit: '1' }, accessToken),
+    );
+    const row = rows[0];
+    if (!row) throw new NotFoundException({ code: 'action_not_found' });
+    return row;
   }
 
   async comment(accessToken: string, id: string, d: ActionCommentDto): Promise<{ id: string }> {
@@ -157,6 +282,9 @@ export class ActionsService {
     if (['insufficient_privilege', 'assigned action fields or transition are restricted', 'closure reviewers can only approve or return closure'].includes(m)) {
       return new ForbiddenException({ code: 'action_transition_not_permitted' });
     }
+    // A name the contract knows answers with its contract code before the generic SQLSTATE branches can flatten it
+    // (self_closure_forbidden arrives with 42501, and the UI needs that code, not a plain forbidden).
+    if (DB_ERROR_CODES[e.message]) return mapDbError(e, this.logger);
     if (e.code === '42501' || e.status === 401 || e.status === 403) return new ForbiddenException({ code: 'forbidden' });
     if (e.code === '23503') return new BadRequestException({ code: 'action_reference_invalid' });
     if (isDbTimeout(e)) return new DatabaseTimeoutException(false);

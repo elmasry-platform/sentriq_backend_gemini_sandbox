@@ -3,9 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "workspaces": [
-    "prototype",
-    "frontend",
-    "backend"
+    "prototype"
   ],
   "scripts": {
     "dev": "npm run dev --workspace=sentriq-ux-prototype",

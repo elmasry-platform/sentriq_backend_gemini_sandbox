@@ -28,15 +28,7 @@ export function usePortalSession() {
 
   useEffect(() => {
     let active = true
-    let supabase
-    try {
-      supabase = getSupabase()
-    } catch {
-      setSession(null)
-      setLoading(false)
-      return
-    }
-    supabase.auth.getSession()
+    getSupabase().auth.getSession()
       .then(({ data }) => {
         if (!active) return
         const next: PortalSession | null = data.session
@@ -51,7 +43,7 @@ export function usePortalSession() {
           setLoading(false)
         }
       })
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
+    const { data: sub } = getSupabase().auth.onAuthStateChange((_event, s) => {
       const next: PortalSession | null = s
         ? { accessToken: s.access_token, userId: s.user.id, email: s.user.email ?? "" }
         : null
