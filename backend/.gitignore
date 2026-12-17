@@ -7,6 +7,3 @@ coverage/
 *.tsbuildinfo
 .env*
 dist-worker/
-
-# keep the example
-!.env.example

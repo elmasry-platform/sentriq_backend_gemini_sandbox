@@ -27,6 +27,3 @@ yarn-error.log*
 next-env.d.ts
 .env
 /e2e-out/
-
-# keep the example
-!.env.example
