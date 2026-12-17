@@ -29,7 +29,7 @@ function StartInspectionForm() {
   const [templateId, setTemplateId] = useState(
     publishedTemplates.find((f) => f.id === preselectedTemplate)?.id ??
       publishedTemplates[0]?.id ??
-      ""
+ ""
   )
   const [siteId, setSiteId] = useState(sites[0]?.id ?? "")
   const [titleEn, setTitleEn] = useState("")
@@ -107,16 +107,16 @@ function StartInspectionForm() {
   return (
     <form onSubmit={handleStart} className="max-w-3xl space-y-6">
       {/* Step 1: Published Template */}
-      <section className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
-        <h2 className="text-[17px] font-semibold text-slate-900">{t(lang, "stepSelectTemplate")}</h2>
+      <section className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-6 space-y-4">
+        <h2 className="text-[17px] font-semibold text-[#14171D]">{t(lang, "stepSelectTemplate")}</h2>
         <div className="space-y-2.5">
           {publishedTemplates.map((tpl) => {
             const active = tpl.id === chosenTemplate.id
             return (
               <label
                 key={tpl.id}
-                className={`flex cursor-pointer items-start gap-3 rounded-md border p-4 transition-colors ${
-                  active ? "border-[#2554C7] bg-blue-50/40" : "border-slate-200 hover:border-slate-300"
+                className={`flex cursor-pointer items-start gap-3 rounded-[5px] border p-4 transition-colors ${
+                  active ? "border-[#121519] bg-[#ECE8DF]" : "border-[#DDD7CA] hover:border-[#C9C1B2]"
                 }`}
               >
                 <input
@@ -124,12 +124,12 @@ function StartInspectionForm() {
                   name="template"
                   checked={active}
                   onChange={() => setTemplateId(tpl.id)}
-                  className="mt-1 h-4 w-4 accent-[#2554C7]"
+                  className="mt-1 h-4 w-4 accent-[#121519]"
                 />
                 <div className="min-w-0">
-                  <p className="text-[15px] font-semibold text-slate-900">{pick(tpl.title, lang)}</p>
-                  <p className="mt-0.5 text-[13px] text-slate-600">{pick(tpl.purpose, lang)}</p>
-                  <p className="mt-1 text-[12px] text-slate-500">
+                  <p className="text-[15px] font-semibold text-[#14171D]">{pick(tpl.title, lang)}</p>
+                  <p className="mt-0.5 text-[13px] text-[#5B564D]">{pick(tpl.purpose, lang)}</p>
+                  <p className="mt-1 text-[12px] text-[#7A756A]">
                     v{tpl.version} · {tpl.sections.length}{" "}
                     {lang === "ar" ? "أقسام" : "sections"}
                   </p>
@@ -141,13 +141,13 @@ function StartInspectionForm() {
       </section>
 
       {/* Step 2: Accessible Site by Human-Readable Name */}
-      <section className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
+      <section className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-[17px] font-semibold text-slate-900">{t(lang, "stepSelectSite")}</h2>
+          <h2 className="text-[17px] font-semibold text-[#14171D]">{t(lang, "stepSelectSite")}</h2>
           {capabilities.canManageSites ? (
             <Link
               href="/preview/company/structure/sites"
-              className="text-[13px] font-semibold text-[#2554C7] hover:underline"
+              className="text-[13px] font-semibold text-[#121519] hover:underline"
             >
               {t(lang, "addSite")}
             </Link>
@@ -159,8 +159,8 @@ function StartInspectionForm() {
             return (
               <label
                 key={site.id}
-                className={`flex cursor-pointer items-start gap-3 rounded-md border p-4 transition-colors ${
-                  active ? "border-[#2554C7] bg-blue-50/40" : "border-slate-200 hover:border-slate-300"
+                className={`flex cursor-pointer items-start gap-3 rounded-[5px] border p-4 transition-colors ${
+                  active ? "border-[#121519] bg-[#ECE8DF]" : "border-[#DDD7CA] hover:border-[#C9C1B2]"
                 }`}
               >
                 <input
@@ -168,14 +168,14 @@ function StartInspectionForm() {
                   name="site"
                   checked={active}
                   onChange={() => setSiteId(site.id)}
-                  className="mt-1 h-4 w-4 accent-[#2554C7]"
+                  className="mt-1 h-4 w-4 accent-[#121519]"
                 />
                 <div className="min-w-0">
-                  <p className="flex items-center gap-1.5 text-[15px] font-semibold text-slate-900">
-                    <MapPin className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                  <p className="flex items-center gap-1.5 text-[15px] font-semibold text-[#14171D]">
+                    <MapPin className="h-4 w-4 shrink-0 text-[#7A756A]" aria-hidden="true" />
                     <span>{pick(site.name, lang)}</span>
                   </p>
-                  <p className="mt-0.5 text-[13px] text-slate-500">
+                  <p className="mt-0.5 text-[13px] text-[#7A756A]">
                     <bdi dir="ltr">{site.code}</bdi> · {pick(site.location, lang)}
                   </p>
                 </div>
@@ -186,10 +186,10 @@ function StartInspectionForm() {
       </section>
 
       {/* Step 3: Optional Title & Context */}
-      <section className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
-        <h2 className="text-[17px] font-semibold text-slate-900">{t(lang, "stepInspectionDetails")}</h2>
+      <section className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-6 space-y-4">
+        <h2 className="text-[17px] font-semibold text-[#14171D]">{t(lang, "stepInspectionDetails")}</h2>
         <div>
-          <label htmlFor="insp-title" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+          <label htmlFor="insp-title" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
             {lang === "ar" ? "عنوان / مرجع التفتيش (اختياري)" : "Inspection Title / Reference (Optional)"}
           </label>
           <input
@@ -201,9 +201,9 @@ function StartInspectionForm() {
             className={inputCls}
           />
         </div>
-        <p className="text-[14px] text-slate-600">
+        <p className="text-[14px] text-[#5B564D]">
           {lang === "ar" ? "المفتش المسجّل:" : "Inspector context:"}{" "}
-          <strong className="text-slate-900">{pick(persona.name, lang)}</strong> (
+          <strong className="text-[#14171D]">{pick(persona.name, lang)}</strong> (
           {pick(persona.roleLabel, lang)})
         </p>
       </section>
@@ -234,7 +234,7 @@ export default function NewInspectionPage() {
           title={t(lang, "startInspectionTitle")}
           subtitle={t(lang, "noUuidNote")}
         />
-        <Suspense fallback={<p className="text-[15px] text-slate-600">Loading...</p>}>
+        <Suspense fallback={<p className="text-[15px] text-[#5B564D]">Loading...</p>}>
           <StartInspectionForm />
         </Suspense>
       </div>

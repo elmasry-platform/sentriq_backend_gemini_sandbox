@@ -72,10 +72,10 @@ export default function PlatformInvitationsPage() {
         }
       />
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
         <table className="w-full min-w-[680px] border-collapse text-start">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600">
+            <tr className="border-b border-[#DDD7CA] bg-[#F5F2EB] text-[13px] font-semibold text-[#5B564D]">
               <th className="px-4 py-3 text-start">{lang === "ar" ? "المدعو" : "Invitee"}</th>
               <th className="px-4 py-3 text-start">{lang === "ar" ? "الشركة" : "Company"}</th>
               <th className="px-4 py-3 text-start">{lang === "ar" ? "المستوى" : "Role Level"}</th>
@@ -84,21 +84,21 @@ export default function PlatformInvitationsPage() {
               <th className="px-4 py-3 text-end">{lang === "ar" ? "إجراء" : "Action"}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 text-[14px]">
+          <tbody className="divide-y divide-[#E7E2D7] text-[14px]">
             {invitations.map((inv) => {
               const company = companies.find((c) => c.id === inv.companyId)
               return (
-                <tr key={inv.id} className="hover:bg-slate-50/70">
+                <tr key={inv.id} className="hover:bg-[#F5F2EB]/70">
                   <td className="px-4 py-3.5">
-                    <p className="font-semibold text-slate-900">{inv.inviteeName}</p>
-                    <p className="text-[13px] text-slate-500">
+                    <p className="font-semibold text-[#14171D]">{inv.inviteeName}</p>
+                    <p className="text-[13px] text-[#7A756A]">
                       <bdi dir="ltr">{inv.email}</bdi>
                     </p>
                   </td>
-                  <td className="px-4 py-3.5 text-slate-700">
+                  <td className="px-4 py-3.5 text-[#3D424D]">
                     {company ? pick(company.name, lang) : "—"}
                   </td>
-                  <td className="px-4 py-3.5 text-slate-700">
+                  <td className="px-4 py-3.5 text-[#3D424D]">
                     {inv.level === "company_superadmin"
                       ? lang === "ar"
                         ? "مدير الشركة الأعلى"
@@ -111,7 +111,7 @@ export default function PlatformInvitationsPage() {
                           ? "موظف"
                           : "Employee"}
                   </td>
-                  <td className="px-4 py-3.5 tabular-nums text-slate-600">
+                  <td className="px-4 py-3.5 tabular-nums text-[#5B564D]">
                     <bdi dir="ltr">{inv.expiresAt}</bdi>
                   </td>
                   <td className="px-4 py-3.5">
@@ -122,12 +122,12 @@ export default function PlatformInvitationsPage() {
                       <button
                         type="button"
                         onClick={() => revokeInvitation(inv.id)}
-                        className="rounded border border-red-200 bg-red-50 px-3 py-1.5 text-[13px] font-medium text-red-800 hover:bg-red-100"
+                        className="rounded border border-[#F2C3B5] bg-[#FCEAE4] px-3 py-1.5 text-[13px] font-medium text-[#B53717] hover:bg-red-100"
                       >
                         {lang === "ar" ? "إلغاء الدعوة" : "Revoke"}
                       </button>
                     ) : (
-                      <span className="text-[13px] text-slate-400">—</span>
+                      <span className="text-[13px] text-[#7A756A]">—</span>
                     )}
                   </td>
                 </tr>
@@ -154,7 +154,7 @@ export default function PlatformInvitationsPage() {
       >
         <form id="issue-invite-form" onSubmit={handleIssue} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "الشركة" : "Company"}
             </label>
             <select
@@ -170,7 +170,7 @@ export default function PlatformInvitationsPage() {
             </select>
           </div>
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "اسم المدعو" : "Invitee Name"}
             </label>
             <input
@@ -181,7 +181,7 @@ export default function PlatformInvitationsPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "البريد الإلكتروني" : "Email Address"}
             </label>
             <input
@@ -193,7 +193,7 @@ export default function PlatformInvitationsPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "مستوى الصلاحية" : "Role Level"}
             </label>
             <select

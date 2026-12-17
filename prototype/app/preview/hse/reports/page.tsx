@@ -106,9 +106,9 @@ export default function ReportsPage() {
       />
 
       {/* Tabs + Filters */}
-      <div className="rounded-lg border border-slate-200 bg-white p-4 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
-          <div className="inline-flex rounded-md border border-slate-200 bg-slate-50 p-1">
+      <div className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-4 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDD7CA] pb-3">
+          <div className="inline-flex rounded-[5px] border border-[#DDD7CA] bg-[#F5F2EB] p-1">
             <button
               type="button"
               onClick={() => {
@@ -117,8 +117,8 @@ export default function ReportsPage() {
               }}
               className={`rounded px-4 py-2 text-[14px] font-medium transition-colors ${
                 tab === "findings"
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#FAF8F4] text-[#14171D] "
+                  : "text-[#5B564D] hover:text-[#14171D]"
               }`}
             >
               {t(lang, "findingsReport")} ({filteredFindings.length})
@@ -131,14 +131,14 @@ export default function ReportsPage() {
               }}
               className={`rounded px-4 py-2 text-[14px] font-medium transition-colors ${
                 tab === "actions"
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#FAF8F4] text-[#14171D] "
+                  : "text-[#5B564D] hover:text-[#14171D]"
               }`}
             >
               {t(lang, "actionsReport")} ({filteredActions.length})
             </button>
           </div>
-          <span className="text-[14px] font-medium text-slate-600 tabular-nums">
+          <span className="text-[14px] font-medium text-[#5B564D] tabular-nums">
             {activeCount} {t(lang, "recordsCount")}
           </span>
         </div>
@@ -207,10 +207,10 @@ export default function ReportsPage() {
           }
         />
       ) : tab === "findings" ? (
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
           <table className="w-full min-w-[640px] border-collapse text-start">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600">
+              <tr className="border-b border-[#DDD7CA] bg-[#F5F2EB] text-[13px] font-semibold text-[#5B564D]">
                 <th className="px-4 py-3 text-start">{lang === "ar" ? "المرجع" : "Ref"}</th>
                 <th className="px-4 py-3 text-start">{lang === "ar" ? "الملاحظة" : "Finding"}</th>
                 <th className="px-4 py-3 text-start">{t(lang, "filterBySite")}</th>
@@ -219,25 +219,25 @@ export default function ReportsPage() {
                 <th className="px-4 py-3 text-start">{lang === "ar" ? "التاريخ" : "Raised"}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-[14px]">
+            <tbody className="divide-y divide-[#E7E2D7] text-[14px]">
               {filteredFindings.map((f) => {
                 const site = sites.find((s) => s.id === f.siteId)
                 return (
-                  <tr key={f.id} className="hover:bg-slate-50/70">
-                    <td className="px-4 py-3 font-mono text-[13px] text-slate-600">
-                      <Link href={`/preview/hse/findings/${f.id}`} className="text-[#2554C7] hover:underline">
+                  <tr key={f.id} className="hover:bg-[#F5F2EB]/70">
+                    <td className="px-4 py-3 font-mono text-[13px] text-[#5B564D]">
+                      <Link href={`/preview/hse/findings/${f.id}`} className="text-[#121519] hover:underline">
                         <bdi dir="ltr">{f.referenceCode}</bdi>
                       </Link>
                     </td>
-                    <td className="px-4 py-3 font-medium text-slate-900">{pick(f.title, lang)}</td>
-                    <td className="px-4 py-3 text-slate-700">{site ? pick(site.name, lang) : "—"}</td>
+                    <td className="px-4 py-3 font-medium text-[#14171D]">{pick(f.title, lang)}</td>
+                    <td className="px-4 py-3 text-[#3D424D]">{site ? pick(site.name, lang) : "—"}</td>
                     <td className="px-4 py-3">
                       <PriorityLabel priority={f.priority} lang={lang} />
                     </td>
                     <td className="px-4 py-3">
                       <StatusLabel status={f.status} lang={lang} />
                     </td>
-                    <td className="px-4 py-3 tabular-nums text-slate-600">
+                    <td className="px-4 py-3 tabular-nums text-[#5B564D]">
                       <bdi dir="ltr">{f.raisedAt}</bdi>
                     </td>
                   </tr>
@@ -247,10 +247,10 @@ export default function ReportsPage() {
           </table>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
           <table className="w-full min-w-[680px] border-collapse text-start">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600">
+              <tr className="border-b border-[#DDD7CA] bg-[#F5F2EB] text-[13px] font-semibold text-[#5B564D]">
                 <th className="px-4 py-3 text-start">{lang === "ar" ? "المرجع" : "Ref"}</th>
                 <th className="px-4 py-3 text-start">{lang === "ar" ? "الإجراء" : "Corrective Action"}</th>
                 <th className="px-4 py-3 text-start">{t(lang, "filterBySite")}</th>
@@ -259,24 +259,24 @@ export default function ReportsPage() {
                 <th className="px-4 py-3 text-start">{t(lang, "filterByStatus")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-[14px]">
+            <tbody className="divide-y divide-[#E7E2D7] text-[14px]">
               {filteredActions.map((a) => {
                 const site = sites.find((s) => s.id === a.siteId)
                 const assignee = people.find((p) => p.id === a.assigneePersonId)
                 const overdue = isActionOverdue(a, todayIso)
                 return (
-                  <tr key={a.id} className="hover:bg-slate-50/70">
-                    <td className="px-4 py-3 font-mono text-[13px] text-slate-600">
-                      <Link href={`/preview/hse/actions/${a.id}`} className="text-[#2554C7] hover:underline">
+                  <tr key={a.id} className="hover:bg-[#F5F2EB]/70">
+                    <td className="px-4 py-3 font-mono text-[13px] text-[#5B564D]">
+                      <Link href={`/preview/hse/actions/${a.id}`} className="text-[#121519] hover:underline">
                         <bdi dir="ltr">{a.referenceCode}</bdi>
                       </Link>
                     </td>
-                    <td className="px-4 py-3 font-medium text-slate-900">{pick(a.title, lang)}</td>
-                    <td className="px-4 py-3 text-slate-700">{site ? pick(site.name, lang) : "—"}</td>
-                    <td className="px-4 py-3 text-slate-700">
+                    <td className="px-4 py-3 font-medium text-[#14171D]">{pick(a.title, lang)}</td>
+                    <td className="px-4 py-3 text-[#3D424D]">{site ? pick(site.name, lang) : "—"}</td>
+                    <td className="px-4 py-3 text-[#3D424D]">
                       {assignee ? pick(assignee.displayName, lang) : "—"}
                     </td>
-                    <td className="px-4 py-3 tabular-nums text-slate-700">
+                    <td className="px-4 py-3 tabular-nums text-[#3D424D]">
                       <bdi dir="ltr">{a.closureDueDate}</bdi>
                     </td>
                     <td className="px-4 py-3">

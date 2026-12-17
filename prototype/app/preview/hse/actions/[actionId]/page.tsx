@@ -118,7 +118,7 @@ export default function CorrectiveActionDetailPage() {
           lang === "ar"
             ? "تعارض إصدار: تم تعديل الإجراء بواسطة مستخدم آخر."
             : "Revision conflict: refresh latest state before retrying.",
-          "warning"
+ "warning"
         )
       } else if (res.error === "reason_required") {
         setReturnError(t(lang, "returnReasonLabel"))
@@ -170,7 +170,7 @@ export default function CorrectiveActionDetailPage() {
       lang === "ar"
         ? "تمت محاكاة نسخة قديمة. جرّب تغيير الحالة الآن لرؤية معالجة التعارض."
         : "Stale revision simulated. Try a status transition to see conflict protection.",
-      "info"
+ "info"
     )
   }
 
@@ -186,15 +186,15 @@ export default function CorrectiveActionDetailPage() {
       <PageHeader
         meta={
           <div className="flex flex-wrap items-center gap-2 text-[13px]">
-            <Link href="/preview/hse/actions" className="text-[#2554C7] hover:underline">
+            <Link href="/preview/hse/actions" className="text-[#121519] hover:underline">
               {t(lang, "navActions")}
             </Link>
             <span>/</span>
-            <bdi dir="ltr" className="font-mono font-medium text-slate-700">
+            <bdi dir="ltr" className="font-mono font-medium text-[#3D424D]">
               {action.referenceCode}
             </bdi>
             <span>·</span>
-            <span className="text-slate-500">
+            <span className="text-[#7A756A]">
               {lang === "ar" ? `إصدار ${action.revision}` : `Rev #${action.revision}`}
             </span>
           </div>
@@ -220,10 +220,10 @@ export default function CorrectiveActionDetailPage() {
 
       {/* Stale revision conflict banner */}
       {conflictDetected ? (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-4">
+        <div className="rounded-[6px] border border-[#F2C3B5] bg-[#FCEAE4] p-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2.5 text-[14px] text-red-900">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-700" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#B53717]" aria-hidden="true" />
               <p>{t(lang, "staleConflictBanner")}</p>
             </div>
             <button
@@ -235,7 +235,7 @@ export default function CorrectiveActionDetailPage() {
                   lang === "ar"
                     ? `تم تحديث السجل إلى الإصدار ${action.revision}.`
                     : `Loaded latest revision (#${action.revision}).`,
-                  "success"
+ "success"
                 )
               }}
               className={btnSecondary}
@@ -248,7 +248,7 @@ export default function CorrectiveActionDetailPage() {
       ) : null}
 
       {/* Lifecycle Stepper */}
-      <section className="rounded-lg border border-slate-200 bg-white p-5">
+      <section className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-5">
         <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {STEPS.map((step, idx) => {
             const isCompleted = idx < currentStepIndex || action.status === "closed"
@@ -256,12 +256,12 @@ export default function CorrectiveActionDetailPage() {
             return (
               <li
                 key={step.key}
-                className={`flex items-center gap-3 rounded-md border px-3.5 py-3 ${
+                className={`flex items-center gap-3 rounded-[5px] border px-3.5 py-3 ${
                   isCurrent
-                    ? "border-[#2554C7] bg-blue-50/60"
+                    ? "border-[#121519] bg-[#ECE8DF]"
                     : isCompleted
-                      ? "border-emerald-200 bg-emerald-50/50"
-                      : "border-slate-200 bg-slate-50/60"
+                      ? "border-[#B6E0D1] bg-[#E4F4EE]/50"
+                      : "border-[#DDD7CA] bg-[#F5F2EB]/60"
                 }`}
               >
                 <span
@@ -269,15 +269,15 @@ export default function CorrectiveActionDetailPage() {
                     isCompleted
                       ? "bg-emerald-700 text-white"
                       : isCurrent
-                        ? "bg-[#2554C7] text-white"
-                        : "bg-slate-200 text-slate-600"
+                        ? "bg-[#121519] text-white"
+                        : "bg-[#E7E2D7] text-[#5B564D]"
                   }`}
                 >
                   {isCompleted ? <Check className="h-4 w-4" aria-hidden="true" /> : idx + 1}
                 </span>
                 <span
                   className={`text-[14px] font-medium ${
-                    isCurrent || isCompleted ? "text-slate-900" : "text-slate-500"
+                    isCurrent || isCompleted ? "text-[#14171D]" : "text-[#7A756A]"
                   }`}
                 >
                   {t(lang, step.labelKey)}
@@ -288,7 +288,7 @@ export default function CorrectiveActionDetailPage() {
         </ol>
 
         {/* Workflow Actions Bar */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E7E2D7] pt-4">
           <div className="flex flex-wrap items-center gap-3">
             {action.status === "open" ? (
               canWorkAction ? (
@@ -300,7 +300,7 @@ export default function CorrectiveActionDetailPage() {
                   {t(lang, "startWork")}
                 </button>
               ) : (
-                <span className="text-[14px] text-slate-600">
+                <span className="text-[14px] text-[#5B564D]">
                   {lang === "ar"
                     ? "يمكن للمكلّف أو المدير بدء العمل على هذا الإجراء."
                     : "The assigned owner or an Admin can start work on this action."}
@@ -318,7 +318,7 @@ export default function CorrectiveActionDetailPage() {
                   {t(lang, "requestClosure")}
                 </button>
               ) : (
-                <span className="text-[14px] text-slate-600">
+                <span className="text-[14px] text-[#5B564D]">
                   {lang === "ar"
                     ? "بانتظار طلب الإغلاق من المكلّف بعد استكمال العمل."
                     : "Awaiting closure request from the assigned owner."}
@@ -362,7 +362,7 @@ export default function CorrectiveActionDetailPage() {
             ) : null}
 
             {action.status === "closed" ? (
-              <span className="inline-flex items-center gap-2 text-[14px] font-medium text-emerald-800">
+              <span className="inline-flex items-center gap-2 text-[14px] font-medium text-[#0F5D47]">
                 <Check className="h-4 w-4" aria-hidden="true" />
                 {lang === "ar"
                   ? "تم التحقق وإغلاق هذا الإجراء التصحيحي نهائياً."
@@ -375,7 +375,7 @@ export default function CorrectiveActionDetailPage() {
             <button
               type="button"
               onClick={simulateStale}
-              className="text-[13px] font-medium text-slate-500 underline-offset-4 hover:text-slate-800 hover:underline"
+              className="text-[13px] font-medium text-[#7A756A] underline-offset-4 hover:text-[#3D424D] hover:underline"
             >
               {t(lang, "simulateConflict")}
             </button>
@@ -386,56 +386,56 @@ export default function CorrectiveActionDetailPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Main Column: Overview, Updates, Audit History */}
         <div className="space-y-6 lg:col-span-8">
-          <section className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
-            <h2 className="text-[17px] font-semibold text-slate-900">
+          <section className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-6 space-y-4">
+            <h2 className="text-[17px] font-semibold text-[#14171D]">
               {lang === "ar" ? "نطاق العمل والارتباط المصدر" : "Corrective Scope & Traceability"}
             </h2>
-            <p className="text-[15px] leading-relaxed text-slate-800">
+            <p className="text-[15px] leading-relaxed text-[#3D424D]">
               {pick(action.description, lang)}
             </p>
-            <div className="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2">
-              <div className="rounded-md border border-slate-200 bg-slate-50 p-3.5">
-                <p className="text-[12px] font-medium uppercase tracking-wide text-slate-500">
+            <div className="grid grid-cols-1 gap-3 border-t border-[#E7E2D7] pt-4 sm:grid-cols-2">
+              <div className="rounded-[5px] border border-[#DDD7CA] bg-[#F5F2EB] p-3.5">
+                <p className="text-[12px] font-medium uppercase tracking-wide text-[#7A756A]">
                   {lang === "ar" ? "الملاحظة المصدر" : "Source Finding"}
                 </p>
                 {finding ? (
                   <Link
                     href={`/preview/hse/findings/${finding.id}`}
-                    className="mt-1 block text-[14px] font-semibold text-[#2554C7] hover:underline"
+                    className="mt-1 block text-[14px] font-semibold text-[#121519] hover:underline"
                   >
                     <bdi dir="ltr">{finding.referenceCode}</bdi> — {pick(finding.title, lang)}
                   </Link>
                 ) : (
-                  <span className="text-[14px] text-slate-600">—</span>
+                  <span className="text-[14px] text-[#5B564D]">—</span>
                 )}
               </div>
-              <div className="rounded-md border border-slate-200 bg-slate-50 p-3.5">
-                <p className="text-[12px] font-medium uppercase tracking-wide text-slate-500">
+              <div className="rounded-[5px] border border-[#DDD7CA] bg-[#F5F2EB] p-3.5">
+                <p className="text-[12px] font-medium uppercase tracking-wide text-[#7A756A]">
                   {lang === "ar" ? "التفتيش المصدر" : "Source Inspection"}
                 </p>
                 {inspection ? (
                   <Link
                     href={`/preview/hse/inspections/${inspection.id}`}
-                    className="mt-1 block text-[14px] font-semibold text-[#2554C7] hover:underline"
+                    className="mt-1 block text-[14px] font-semibold text-[#121519] hover:underline"
                   >
                     <bdi dir="ltr">{inspection.referenceCode}</bdi> — {pick(inspection.title, lang)}
                   </Link>
                 ) : (
-                  <span className="text-[14px] text-slate-600">—</span>
+                  <span className="text-[14px] text-[#5B564D]">—</span>
                 )}
               </div>
             </div>
           </section>
 
           {/* Work Updates & Comments */}
-          <section className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
-            <div className="flex items-center gap-2 border-b border-slate-100 pb-3 text-slate-900">
-              <MessageSquare className="h-5 w-5 text-slate-500" aria-hidden="true" />
+          <section className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-6 space-y-4">
+            <div className="flex items-center gap-2 border-b border-[#E7E2D7] pb-3 text-[#14171D]">
+              <MessageSquare className="h-5 w-5 text-[#7A756A]" aria-hidden="true" />
               <h2 className="text-[17px] font-semibold">{t(lang, "workUpdates")}</h2>
             </div>
 
             {action.comments.length === 0 ? (
-              <p className="text-[14px] text-slate-500">
+              <p className="text-[14px] text-[#7A756A]">
                 {lang === "ar"
                   ? "لا توجد تحديثات عمل بعد. أضف تحديثاً لتوثيق خطوات المعالجة."
                   : "No work updates yet. Post an update to document remediation progress."}
@@ -445,25 +445,25 @@ export default function CorrectiveActionDetailPage() {
                 {action.comments.map((cmt) => (
                   <div
                     key={cmt.id}
-                    className="rounded-md border border-slate-200 bg-slate-50/70 p-4"
+                    className="rounded-[5px] border border-[#DDD7CA] bg-[#F5F2EB]/70 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
-                      <span className="font-semibold text-slate-900">
+                      <span className="font-semibold text-[#14171D]">
                         {pick(cmt.authorName, lang)}{" "}
-                        <span className="font-normal text-slate-500">
+                        <span className="font-normal text-[#7A756A]">
                           · {pick(cmt.authorRole, lang)}
                         </span>
                       </span>
-                      <bdi dir="ltr" className="text-slate-500">
+                      <bdi dir="ltr" className="text-[#7A756A]">
                         {cmt.createdAt}
                       </bdi>
                     </div>
-                    <p className="mt-2 text-[14px] leading-relaxed text-slate-800">{cmt.body}</p>
+                    <p className="mt-2 text-[14px] leading-relaxed text-[#3D424D]">{cmt.body}</p>
                     {cmt.evidence ? (
-                      <div className="mt-2.5 inline-flex items-center gap-2 rounded border border-slate-200 bg-white px-2.5 py-1.5 text-[12px] text-slate-700">
-                        <Paperclip className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                      <div className="mt-2.5 inline-flex items-center gap-2 rounded border border-[#DDD7CA] bg-[#FAF8F4] px-2.5 py-1.5 text-[12px] text-[#3D424D]">
+                        <Paperclip className="h-3.5 w-3.5 text-[#7A756A]" aria-hidden="true" />
                         <bdi dir="ltr">{cmt.evidence.fileName}</bdi>
-                        <span className="text-slate-400">· {t(lang, "evidenceAttached")}</span>
+                        <span className="text-[#7A756A]">· {t(lang, "evidenceAttached")}</span>
                       </div>
                     ) : null}
                   </div>
@@ -472,7 +472,7 @@ export default function CorrectiveActionDetailPage() {
             )}
 
             {action.status !== "closed" ? (
-              <form onSubmit={handleCommentSubmit} className="space-y-3 border-t border-slate-100 pt-4">
+              <form onSubmit={handleCommentSubmit} className="space-y-3 border-t border-[#E7E2D7] pt-4">
                 <textarea
                   rows={3}
                   value={commentBody}
@@ -481,12 +481,12 @@ export default function CorrectiveActionDetailPage() {
                   className={inputCls}
                 />
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] text-slate-700">
+                  <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] text-[#3D424D]">
                     <input
                       type="checkbox"
                       checked={attachDemoPhoto}
                       onChange={(e) => setAttachDemoPhoto(e.target.checked)}
-                      className="h-4 w-4 rounded border-slate-300 text-[#2554C7]"
+                      className="h-4 w-4 rounded border-[#C9C1B2] text-[#121519]"
                     />
                     {lang === "ar"
                       ? "إرفاق صورة تحقق تجريبية (محاكاة)"
@@ -505,32 +505,32 @@ export default function CorrectiveActionDetailPage() {
           </section>
 
           {/* Audit History */}
-          <section className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
-            <div className="flex items-center gap-2 border-b border-slate-100 pb-3 text-slate-900">
-              <History className="h-5 w-5 text-slate-500" aria-hidden="true" />
+          <section className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-6 space-y-4">
+            <div className="flex items-center gap-2 border-b border-[#E7E2D7] pb-3 text-[#14171D]">
+              <History className="h-5 w-5 text-[#7A756A]" aria-hidden="true" />
               <h2 className="text-[17px] font-semibold">{t(lang, "auditHistory")}</h2>
             </div>
             <ol className="space-y-3">
               {action.history.map((entry) => (
                 <li
                   key={entry.id}
-                  className="flex flex-col gap-1 border-b border-slate-100 pb-3 last:border-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between"
+                  className="flex flex-col gap-1 border-b border-[#E7E2D7] pb-3 last:border-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between"
                 >
                   <div>
-                    <p className="text-[14px] font-medium text-slate-900">
+                    <p className="text-[14px] font-medium text-[#14171D]">
                       {pick(entry.summary, lang)}
                     </p>
                     {entry.reason ? (
-                      <p className="mt-1 rounded bg-red-50 px-2.5 py-1.5 text-[13px] text-red-800">
+                      <p className="mt-1 rounded bg-[#FCEAE4] px-2.5 py-1.5 text-[13px] text-[#B53717]">
                         {lang === "ar" ? "السبب المسجّل: " : "Recorded reason: "}
                         {entry.reason}
                       </p>
                     ) : null}
-                    <p className="mt-0.5 text-[12px] text-slate-500">
+                    <p className="mt-0.5 text-[12px] text-[#7A756A]">
                       {pick(entry.actorName, lang)}
                     </p>
                   </div>
-                  <bdi dir="ltr" className="shrink-0 text-[12px] tabular-nums text-slate-500">
+                  <bdi dir="ltr" className="shrink-0 text-[12px] tabular-nums text-[#7A756A]">
                     {entry.timestamp}
                   </bdi>
                 </li>
@@ -541,36 +541,36 @@ export default function CorrectiveActionDetailPage() {
 
         {/* Right Context Panel: Ownership & 3 Due Dates */}
         <div className="space-y-6 lg:col-span-4">
-          <section className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
-            <div className="flex items-center gap-2 text-slate-900">
-              <Clock className="h-5 w-5 text-slate-500" aria-hidden="true" />
+          <section className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-6 space-y-4">
+            <div className="flex items-center gap-2 text-[#14171D]">
+              <Clock className="h-5 w-5 text-[#7A756A]" aria-hidden="true" />
               <h2 className="text-[17px] font-semibold">{t(lang, "ownershipDates")}</h2>
             </div>
 
-            <dl className="divide-y divide-slate-100 text-[14px]">
+            <dl className="divide-y divide-[#E7E2D7] text-[14px]">
               <div className="flex items-center justify-between py-2.5">
-                <dt className="text-slate-500">{t(lang, "filterByAssignee")}</dt>
-                <dd className="font-semibold text-slate-900">
+                <dt className="text-[#7A756A]">{t(lang, "filterByAssignee")}</dt>
+                <dd className="font-semibold text-[#14171D]">
                   {assignee ? pick(assignee.displayName, lang) : "—"}
                 </dd>
               </div>
               <div className="flex items-center justify-between py-2.5">
-                <dt className="text-slate-500">{t(lang, "responseDue")}</dt>
-                <dd className="font-medium tabular-nums text-slate-800">
+                <dt className="text-[#7A756A]">{t(lang, "responseDue")}</dt>
+                <dd className="font-medium tabular-nums text-[#3D424D]">
                   <bdi dir="ltr">{action.responseDueDate}</bdi>
                 </dd>
               </div>
               <div className="flex items-center justify-between py-2.5">
-                <dt className="text-slate-500">{t(lang, "planDue")}</dt>
-                <dd className="font-medium tabular-nums text-slate-800">
+                <dt className="text-[#7A756A]">{t(lang, "planDue")}</dt>
+                <dd className="font-medium tabular-nums text-[#3D424D]">
                   <bdi dir="ltr">{action.planDueDate}</bdi>
                 </dd>
               </div>
               <div className="flex items-center justify-between py-2.5">
-                <dt className="text-slate-500">{t(lang, "closureDue")}</dt>
+                <dt className="text-[#7A756A]">{t(lang, "closureDue")}</dt>
                 <dd
                   className={`font-semibold tabular-nums ${
-                    overdue ? "text-red-700" : "text-slate-900"
+                    overdue ? "text-[#B53717]" : "text-[#14171D]"
                   }`}
                 >
                   <bdi dir="ltr">{action.closureDueDate}</bdi>
@@ -579,9 +579,9 @@ export default function CorrectiveActionDetailPage() {
             </dl>
 
             {capabilities.canCreateAction && action.status !== "closed" ? (
-              <div className="border-t border-slate-100 pt-4">
-                <label className="mb-1.5 flex items-center gap-1.5 text-[13px] font-medium text-slate-700">
-                  <UserCheck className="h-4 w-4 text-slate-400" aria-hidden="true" />
+              <div className="border-t border-[#E7E2D7] pt-4">
+                <label className="mb-1.5 flex items-center gap-1.5 text-[13px] font-medium text-[#3D424D]">
+                  <UserCheck className="h-4 w-4 text-[#7A756A]" aria-hidden="true" />
                   {t(lang, "reassignAction")}
                 </label>
                 <select
@@ -641,7 +641,7 @@ export default function CorrectiveActionDetailPage() {
             }
             className={inputCls}
           />
-          {returnError ? <p className="text-[13px] font-medium text-red-700">{returnError}</p> : null}
+          {returnError ? <p className="text-[13px] font-medium text-[#B53717]">{returnError}</p> : null}
         </form>
       </Modal>
       </div>

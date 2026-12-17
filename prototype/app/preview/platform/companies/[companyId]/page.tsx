@@ -121,11 +121,11 @@ export default function PlatformCompanyDetailPage() {
       <PageHeader
         meta={
           <div className="flex items-center gap-2 text-[13px]">
-            <Link href="/preview/platform/companies" className="text-[#2554C7] hover:underline">
+            <Link href="/preview/platform/companies" className="text-[#121519] hover:underline">
               {t(lang, "navPlatformCompanies")}
             </Link>
             <span>/</span>
-            <bdi dir="ltr" className="font-mono text-slate-600">
+            <bdi dir="ltr" className="font-mono text-[#5B564D]">
               {company.code}
             </bdi>
           </div>
@@ -142,19 +142,19 @@ export default function PlatformCompanyDetailPage() {
       />
 
       {/* Company Subscriptions */}
-      <section className="rounded-lg border border-slate-200 bg-white">
-        <div className="border-b border-slate-200 px-5 py-4">
-          <h2 className="text-[17px] font-semibold text-slate-900">
+      <section className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
+        <div className="border-b border-[#DDD7CA] px-5 py-4">
+          <h2 className="text-[17px] font-semibold text-[#14171D]">
             {t(lang, "companySubscriptions")}
           </h2>
-          <p className="mt-0.5 text-[14px] text-slate-600">
+          <p className="mt-0.5 text-[14px] text-[#5B564D]">
             {lang === "ar"
               ? "مدة الاشتراك قابلة للتخصيص لكل وحدة وليست محددة بقيمة ثابتة."
               : "Module grant durations are configurable per tenant agreement — never fixed to a single duration."}
           </p>
         </div>
 
-        <div className="divide-y divide-slate-200">
+        <div className="divide-y divide-[#E7E2D7]">
           {companyGrants.map((grant) => (
             <div
               key={grant.id}
@@ -162,13 +162,13 @@ export default function PlatformCompanyDetailPage() {
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="text-[15px] font-semibold text-slate-900">
+                  <span className="text-[15px] font-semibold text-[#14171D]">
                     {pick(grant.moduleName, lang)}
                   </span>
                   <StatusLabel status={grant.status} lang={lang} />
                 </div>
-                <p className="text-[13px] text-slate-600">{grant.reason}</p>
-                <p className="text-[12px] text-slate-500">
+                <p className="text-[13px] text-[#5B564D]">{grant.reason}</p>
+                <p className="text-[12px] text-[#7A756A]">
                   {lang === "ar" ? "المدة: " : "Duration: "}
                   {grant.durationDays
                     ? `${grant.durationDays} ${lang === "ar" ? "يوم" : "days"}`
@@ -193,32 +193,32 @@ export default function PlatformCompanyDetailPage() {
       </section>
 
       {/* Personal Exceptions */}
-      <section className="rounded-lg border border-slate-200 bg-white">
-        <div className="border-b border-slate-200 px-5 py-4">
-          <h2 className="text-[17px] font-semibold text-slate-900">
+      <section className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
+        <div className="border-b border-[#DDD7CA] px-5 py-4">
+          <h2 className="text-[17px] font-semibold text-[#14171D]">
             {t(lang, "personalExceptions")}
           </h2>
-          <p className="mt-0.5 text-[14px] text-slate-600">
+          <p className="mt-0.5 text-[14px] text-[#5B564D]">
             {lang === "ar"
               ? "استثناءات فردية منفصلة بوضوح عن اشتراك الشركة العام."
               : "Individual scoped exceptions tracked separately from company-wide module subscriptions."}
           </p>
         </div>
         {personalExceptions.length === 0 ? (
-          <p className="px-5 py-5 text-[14px] text-slate-500">
+          <p className="px-5 py-5 text-[14px] text-[#7A756A]">
             {lang === "ar"
               ? "لا توجد استثناءات فردية مسجّلة لهذه الشركة."
               : "No personal exceptions recorded for this company."}
           </p>
         ) : (
-          <div className="divide-y divide-slate-200">
+          <div className="divide-y divide-[#E7E2D7]">
             {personalExceptions.map((exc) => (
               <div key={exc.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                 <div>
-                  <p className="text-[15px] font-semibold text-slate-900">
+                  <p className="text-[15px] font-semibold text-[#14171D]">
                     {pick(exc.moduleName, lang)}
                   </p>
-                  <p className="text-[13px] text-slate-600">{exc.reason}</p>
+                  <p className="text-[13px] text-[#5B564D]">{exc.reason}</p>
                 </div>
                 <StatusLabel status={exc.status} lang={lang} />
               </div>
@@ -249,7 +249,7 @@ export default function PlatformCompanyDetailPage() {
       >
         <form id="edit-grant-form" onSubmit={saveEdit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {t(lang, "filterByStatus")}
             </label>
             <select
@@ -264,7 +264,7 @@ export default function PlatformCompanyDetailPage() {
             </select>
           </div>
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "المدة بالأيام (قابلة للتعديل)" : "Configurable Duration (days)"}
             </label>
             <input
@@ -277,7 +277,7 @@ export default function PlatformCompanyDetailPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "سبب المنح أو التعديل" : "Governance Reason"}
             </label>
             <textarea

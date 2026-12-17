@@ -6,9 +6,9 @@
     "prototype"
   ],
   "scripts": {
-    "dev": "npm run dev --workspace=sentriq-ux-prototype",
+    "dev": "cd prototype && ./node_modules/.bin/next dev -p 3000 -H 0.0.0.0",
     "build": "npm run build --workspace=sentriq-ux-prototype",
-    "start": "npm run start --workspace=sentriq-ux-prototype",
+    "start": "cd prototype && ./node_modules/.bin/next start -p 3000 -H 0.0.0.0",
     "lint": "npm run typecheck --workspace=sentriq-ux-prototype",
     "test": "npm test --workspace=sentriq-ux-prototype"
   }

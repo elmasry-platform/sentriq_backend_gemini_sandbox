@@ -73,7 +73,7 @@ export default function FormsLibraryPage() {
 
         {/* Category Filter Tabs + Search */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-1 rounded-md border border-slate-200 bg-slate-100 p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-[5px] border border-[#DDD7CA] bg-[#ECE8DF] p-1">
             {(["all", "equipment", "storage_handling", "chemical_safety"] as const).map((cat) => {
               const active = category === cat
               return (
@@ -82,7 +82,7 @@ export default function FormsLibraryPage() {
                   type="button"
                   onClick={() => setCategory(cat)}
                   className={`min-h-[36px] rounded px-3 text-[13px] font-medium transition-colors whitespace-nowrap ${
-                    active ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                    active ? "bg-[#FAF8F4] text-[#14171D] shadow-sm" : "text-[#5B564D] hover:text-[#14171D]"
                   }`}
                 >
                   {cat === "all" ? t(lang, "all") : pick(CATEGORY_LABELS[cat], lang)}
@@ -96,7 +96,7 @@ export default function FormsLibraryPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t(lang, "search")}
             aria-label={t(lang, "search")}
-            className="min-h-[42px] w-full rounded-md border border-slate-300 bg-white px-3.5 text-[14px] sm:w-72"
+            className="min-h-[42px] w-full rounded-[5px] border border-[#C9C1B2] bg-[#FAF8F4] px-3.5 text-[14px] sm:w-72"
           />
         </div>
 
@@ -107,31 +107,31 @@ export default function FormsLibraryPage() {
             return (
               <article
                 key={tpl.id}
-                className="flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6"
+                className="flex flex-col justify-between rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-6"
               >
                 <div className="space-y-3">
-                  <p className="text-[13px] text-slate-500">
+                  <p className="text-[13px] text-[#7A756A]">
                     {pick(CATEGORY_LABELS[tpl.category], lang)} · EN / AR ·{" "}
                     <span className="tabular-nums">
                       {tpl.sections.length} {lang === "ar" ? "أقسام" : "sections"} · {qCount}{" "}
                       {lang === "ar" ? "أسئلة" : "questions"}
                     </span>
                   </p>
-                  <h2 className="text-[19px] font-semibold leading-snug text-slate-900">
+                  <h2 className="text-[19px] font-semibold leading-snug text-[#14171D]">
                     {pick(tpl.title, lang)}
                   </h2>
-                  <p className="text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-[15px] leading-relaxed text-[#5B564D]">
                     {pick(tpl.purpose, lang)}
                   </p>
-                  <p className="text-[13px] text-slate-500">
-                    <span className="font-medium text-slate-700">
+                  <p className="text-[13px] text-[#7A756A]">
+                    <span className="font-medium text-[#3D424D]">
                       {lang === "ar" ? "المستخدمون النموذجيون:" : "Typical users:"}
                     </span>{" "}
                     {pick(tpl.typicalUsers, lang)}
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-4">
+                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#DDD7CA] pt-4">
                   <Link
                     href={`/preview/hse/library/${tpl.id}`}
                     className={btnSecondary}
@@ -149,7 +149,7 @@ export default function FormsLibraryPage() {
                       <span>{t(lang, "copyToCompany")}</span>
                     </button>
                   ) : (
-                    <span className="text-[13px] text-slate-500">{t(lang, "restrictedAction")}</span>
+                    <span className="text-[13px] text-[#7A756A]">{t(lang, "restrictedAction")}</span>
                   )}
                 </div>
               </article>
@@ -176,9 +176,9 @@ export default function FormsLibraryPage() {
           </>
         }
       >
-        <div className="space-y-3 text-[15px] text-slate-700">
+        <div className="space-y-3 text-[15px] text-[#3D424D]">
           <p>{t(lang, "copyConfirmBody")}</p>
-          <p className="text-[13px] text-slate-500">{t(lang, "simulatedNote")}</p>
+          <p className="text-[13px] text-[#7A756A]">{t(lang, "simulatedNote")}</p>
         </div>
       </Modal>
     </PrototypeShell>

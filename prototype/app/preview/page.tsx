@@ -13,7 +13,7 @@ export default function PreviewIndexPage() {
   }, [persona.defaultRoute, router])
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F6F8FA] text-[15px] text-slate-600">
+    <div className="flex min-h-screen items-center justify-center bg-[#F2EFE8] text-[14px] text-[#5B564D]">
       Opening SENTRIQ workspace...
     </div>
   )

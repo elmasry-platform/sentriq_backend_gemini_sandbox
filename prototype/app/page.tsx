@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation"
+import CompanyHomePage from "./preview/company/home/page"
 
 export default function RootPage() {
-  redirect("/preview/company/home")
+  return <CompanyHomePage />
 }

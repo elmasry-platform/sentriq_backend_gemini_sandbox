@@ -57,40 +57,243 @@
   src: url("/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2");
 }
 
+/* ==========================================================================
+   SENTRIQ Global Design System — Industrial Editorial Design
+   Warm Ivory · Paper Surface · Hairline Structure · Restrained Signal Accents
+   ========================================================================== */
 :root {
-  --sentriq-navy: #132230;
-  --sentriq-navy-elevated: #1c3144;
-  --sentriq-coral: #d46a43;
-  --sentriq-blue: #2554c7;
-  --sentriq-blue-hover: #1d44a6;
-  --sentriq-bg: #f6f8fa;
-  --sentriq-surface: #ffffff;
-  --sentriq-border: #e2e8f0;
-  --sentriq-ink: #0f172a;
-  --sentriq-muted: #475569;
+  /* Utility Rail Anchor (Slim Matte Obsidian) */
+  --obsidian-rail: #0E1013;
+  --obsidian-surface: #1B2028;
+  --obsidian-border: #252B34;
+
+  /* Warm Ivory & Architectural Paper Surfaces */
+  --page: #F2EFE8;
+  --surface: #FAF8F4;
+  --surface-sidebar: #F5F2EB;
+  --surface-topbar: #EFECE5;
+  --surface-muted: #ECE8DF;
+  --surface-hover: #F4F0E8;
+  --border: #DDD7CA;
+  --border-subtle: #E7E2D7;
+  --border-strong: #C9C1B2;
+
+  /* Typography Ink Hierarchy */
+  --text: #14171D;
+  --text-secondary: #3D424D;
+  --muted: #5B564D;
+  --muted-strong: #7A756A;
+  --ink-on-dark: #FAF8F4;
+  --ink-on-dark-muted: #9AA0AC;
+
+  /* Restrained Industrial Accents (Brand + Semantic Only) */
+  --vermilion: #D9461F;
+  --vermilion-hover: #BD3B18;
+  --vermilion-ink: #B53717;
+  --vermilion-soft: #FCEAE4;
+  --vermilion-border: #F2C3B5;
+
+  --emerald: #147A5E;
+  --emerald-ink: #0F5D47;
+  --emerald-soft: #E4F4EE;
+  --emerald-border: #B6E0D1;
+
+  --amber: #C47D15;
+  --amber-ink: #925B0D;
+  --amber-soft: #FBF1DF;
+  --amber-border: #E7CFA1;
+
+  /* Legacy Var Aliases */
+  --sentriq-navy: #0E1013;
+  --sentriq-navy-elevated: #1B2028;
+  --sentriq-coral: #D9461F;
+  --sentriq-blue: #14171D;
+  --sentriq-blue-hover: #232833;
+  --sentriq-bg: #F2EFE8;
+  --sentriq-surface: #FAF8F4;
+  --sentriq-border: #DDD7CA;
+  --sentriq-ink: #14171D;
+  --sentriq-muted: #5B564D;
+
+  /* Typography System */
   --font-ui: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-ui-ar: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Deliberate Editorial Type Scale */
+  --type-page-title: 1.5rem;      /* 24px */
+  --type-section: 1rem;           /* 16px */
+  --type-card-title: 0.90625rem;  /* 14.5px */
+  --type-body: 0.875rem;          /* 14px */
+  --type-meta: 0.78125rem;        /* 12.5px */
+  --type-label: 0.6875rem;        /* 11px */
+
+  /* Flat Architectural Radii & Hairline Elevation */
+  --radius-sm: 5px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-paper: none;
+  --shadow-overlay: 0 18px 48px rgba(14, 16, 19, 0.16);
 }
 
 html,
 body {
   margin: 0;
   min-height: 100%;
-  background: var(--sentriq-bg);
-  color: var(--sentriq-ink);
+  background: var(--page);
+  color: var(--text);
   font-family: var(--font-ui);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
+/* Arabic RTL Typography Protection: crisp cursive shaping, zero broken ligatures */
 html[dir="rtl"],
-html[dir="rtl"] body {
-  font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+html[dir="rtl"] body,
+.is-rtl {
+  font-family: var(--font-ui-ar);
+  letter-spacing: 0;
 }
 
-.tabular-nums {
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] th,
+html[dir="rtl"] label,
+.is-rtl h1,
+.is-rtl h2,
+.is-rtl h3,
+.is-rtl th,
+.is-rtl label {
+  letter-spacing: 0;
+}
+
+/* Prevent monospace font from breaking Arabic cursive shaping when mixed in labels */
+html[dir="rtl"] .font-mono:not([dir="ltr"]),
+.is-rtl .font-mono:not([dir="ltr"]) {
+  font-family: "IBM Plex Sans Arabic", var(--font-mono);
+  letter-spacing: 0;
+}
+
+/* Global List Hygiene */
+nav ul,
+aside ul,
+.sidebar ul,
+.nav-list,
+.tree-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tabular Figures (Never Forces Monospace) */
+.tabular-nums,
+[data-metric],
+.kpi-value {
   font-variant-numeric: tabular-nums;
+}
+
+/* Monospace strictly for record IDs, codes, timestamps, and technical identifiers */
+.font-mono,
+code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flat Architectural Paper Header Band (replaces legacy dark gradient deck) */
+.sentriq-command-deck {
+  background: var(--surface);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+}
+
+/* Flat Editorial Surface */
+.sentriq-paper-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+/* Editorial Section Kicker */
+.sq-kicker {
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-strong);
+}
+
+html[dir="rtl"] .sq-kicker,
+.is-rtl .sq-kicker {
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Swiss Editorial Data Table */
+.sq-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+.sq-table th {
+  padding: 0.65rem 1rem;
+  font-size: 0.71875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface-sidebar);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  text-align: start;
+}
+html[dir="rtl"] .sq-table th,
+.is-rtl .sq-table th {
+  font-size: 0.78125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.sq-table td {
+  padding: 0.85rem 1rem;
+  font-size: var(--type-body);
+  color: var(--text);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+.sq-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.sq-table tbody tr:hover td {
+  background: var(--surface-hover);
+}
+
+/* Architectural Dotted Canvas for Form Builder Studio */
+.sentriq-dot-canvas {
+  background-color: var(--page);
+  background-image: radial-gradient(rgba(20, 23, 29, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Provisioning Amber Diagonal Hatch */
+.sentriq-hatch-amber {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(196, 125, 21, 0.44),
+    rgba(196, 125, 21, 0.44) 3px,
+    rgba(196, 125, 21, 0.1) 3px,
+    rgba(196, 125, 21, 0.1) 7px
+  );
+}
+
+::selection {
+  background: var(--vermilion-soft);
+  color: var(--text);
 }
 
 button:focus-visible,
@@ -98,7 +301,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--sentriq-blue);
+  outline: 2px solid var(--vermilion);
   outline-offset: 2px;
 }
 

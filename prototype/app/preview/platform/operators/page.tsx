@@ -80,10 +80,10 @@ export default function PlatformOperatorsPage() {
         />
       ) : null}
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
         <table className="w-full min-w-[640px] border-collapse text-start">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600">
+            <tr className="border-b border-[#DDD7CA] bg-[#F5F2EB] text-[13px] font-semibold text-[#5B564D]">
               <th className="px-4 py-3 text-start">{lang === "ar" ? "المشغّل" : "Operator"}</th>
               <th className="px-4 py-3 text-start">{lang === "ar" ? "الدور" : "Role"}</th>
               <th className="px-4 py-3 text-start">{lang === "ar" ? "التحقق MFA" : "MFA (AAL2)"}</th>
@@ -91,16 +91,16 @@ export default function PlatformOperatorsPage() {
               <th className="px-4 py-3 text-end">{lang === "ar" ? "إجراء" : "Action"}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 text-[14px]">
+          <tbody className="divide-y divide-[#E7E2D7] text-[14px]">
             {operators.map((op) => (
-              <tr key={op.id} className="hover:bg-slate-50/70">
+              <tr key={op.id} className="hover:bg-[#F5F2EB]/70">
                 <td className="px-4 py-3.5">
-                  <p className="font-semibold text-slate-900">{pick(op.name, lang)}</p>
-                  <p className="text-[13px] text-slate-500">
+                  <p className="font-semibold text-[#14171D]">{pick(op.name, lang)}</p>
+                  <p className="text-[13px] text-[#7A756A]">
                     <bdi dir="ltr">{op.email}</bdi>
                   </p>
                 </td>
-                <td className="px-4 py-3.5 text-slate-700">
+                <td className="px-4 py-3.5 text-[#3D424D]">
                   {op.role === "owner"
                     ? lang === "ar"
                       ? "مالك المنصة"
@@ -110,9 +110,9 @@ export default function PlatformOperatorsPage() {
                       : "Platform Subowner"}
                 </td>
                 <td className="px-4 py-3.5">
-                  <span className="inline-flex items-center gap-1.5 text-[13px] text-slate-700">
+                  <span className="inline-flex items-center gap-1.5 text-[13px] text-[#3D424D]">
                     <ShieldCheck
-                      className={`h-4 w-4 ${op.mfaVerified ? "text-emerald-700" : "text-amber-600"}`}
+                      className={`h-4 w-4 ${op.mfaVerified ? "text-[#0F5D47]" : "text-amber-600"}`}
                       aria-hidden="true"
                     />
                     {op.mfaVerified
@@ -129,14 +129,14 @@ export default function PlatformOperatorsPage() {
                 </td>
                 <td className="px-4 py-3.5 text-end">
                   {op.role === "owner" ? (
-                    <span className="text-[13px] text-slate-400">
+                    <span className="text-[13px] text-[#7A756A]">
                       {lang === "ar" ? "المالك الأساسي" : "Primary owner"}
                     </span>
                   ) : capabilities.canManagePlatformOperators ? (
                     <button
                       type="button"
                       onClick={() => toggleOperatorStatus(op.id)}
-                      className="rounded border border-slate-300 bg-white px-3 py-1.5 text-[13px] font-medium text-slate-700 hover:bg-slate-50"
+                      className="rounded border border-[#C9C1B2] bg-[#FAF8F4] px-3 py-1.5 text-[13px] font-medium text-[#3D424D] hover:bg-[#F5F2EB]"
                     >
                       {op.status === "active"
                         ? lang === "ar"
@@ -147,7 +147,7 @@ export default function PlatformOperatorsPage() {
                           : "Reactivate"}
                     </button>
                   ) : (
-                    <span className="text-[13px] text-slate-400">
+                    <span className="text-[13px] text-[#7A756A]">
                       {lang === "ar" ? "للمالك فقط" : "Owner only"}
                     </span>
                   )}
@@ -176,7 +176,7 @@ export default function PlatformOperatorsPage() {
       >
         <form id="add-subowner-form" onSubmit={handleAdd} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "الاسم (إنجليزي)" : "Full Name (English)"}
             </label>
             <input
@@ -188,7 +188,7 @@ export default function PlatformOperatorsPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "الاسم (عربي)" : "Full Name (Arabic)"}
             </label>
             <input
@@ -199,7 +199,7 @@ export default function PlatformOperatorsPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "البريد الإلكتروني" : "Operator Email"}
             </label>
             <input

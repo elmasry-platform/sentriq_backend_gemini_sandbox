@@ -57,7 +57,7 @@ export default function InspectionRunnerPage({
   if (!inspection || !template) {
     return (
       <PrototypeShell space="hse" breadcrumbs={[{ label: t(lang, "navInspections"), href: "/preview/hse/inspections" }]}>
-        <p className="text-[15px] text-slate-600">{t(lang, "noResults")}</p>
+        <p className="text-[15px] text-[#5B564D]">{t(lang, "noResults")}</p>
       </PrototypeShell>
     )
   }
@@ -119,7 +119,7 @@ export default function InspectionRunnerPage({
         lang === "ar"
           ? "تم إرفاق الدليل التجريبي (محاكاة محلية — غير محفوظ على خادم)"
           : "Demo evidence attached (simulated local preview only).",
-        "info"
+ "info"
       )
     }, 450)
   }
@@ -168,7 +168,7 @@ export default function InspectionRunnerPage({
         <PageHeader
           meta={
             <span className="inline-flex flex-wrap items-center gap-2">
-              <bdi dir="ltr" className="font-semibold text-slate-700">
+              <bdi dir="ltr" className="font-semibold text-[#3D424D]">
                 {inspection.referenceCode}
               </bdi>
               <span>· {site ? pick(site.name, lang) : "—"}</span>
@@ -205,9 +205,9 @@ export default function InspectionRunnerPage({
 
         {/* Post-Submit Derived Findings Result Banner */}
         {inspection.status !== "in_progress" && derivedToShow.length > 0 ? (
-          <section className="rounded-lg border border-amber-300 bg-amber-50 p-5 space-y-3">
+          <section className="rounded-[6px] border border-amber-300 bg-[#FBF1DF] p-5 space-y-3">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-800" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#925B0D]" aria-hidden="true" />
               <div>
                 <h2 className="text-[17px] font-semibold text-amber-950">
                   {t(lang, "derivedFindingBannerTitle")}
@@ -217,19 +217,19 @@ export default function InspectionRunnerPage({
                 </p>
               </div>
             </div>
-            <div className="divide-y divide-amber-200 rounded-md border border-amber-200 bg-white">
+            <div className="divide-y divide-amber-200 rounded-[5px] border border-[#E7CFA1] bg-[#FAF8F4]">
               {derivedToShow.map((f) => (
                 <div
                   key={f.id}
                   className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="text-[13px] text-slate-500">
+                    <p className="text-[13px] text-[#7A756A]">
                       <bdi dir="ltr">{f.referenceCode}</bdi> ·{" "}
                       <PriorityLabel priority={f.priority} lang={lang} />
                     </p>
-                    <p className="font-semibold text-slate-900">{pick(f.title, lang)}</p>
-                    <p className="text-[13px] text-slate-600">{pick(f.description, lang)}</p>
+                    <p className="font-semibold text-[#14171D]">{pick(f.title, lang)}</p>
+                    <p className="text-[13px] text-[#5B564D]">{pick(f.description, lang)}</p>
                   </div>
                   <Link
                     href={`/preview/hse/findings/${f.id}`}
@@ -246,19 +246,19 @@ export default function InspectionRunnerPage({
 
         {/* Reviewer Panel for Submitted Inspections */}
         {inspection.status === "submitted" && capabilities.canReviewInspection ? (
-          <section className="rounded-lg border border-blue-200 bg-blue-50/60 p-5 space-y-4">
+          <section className="rounded-[6px] border border-[#DDD7CA] bg-[#ECE8DF] p-5 space-y-4">
             <div>
-              <h2 className="text-[17px] font-semibold text-slate-900">
+              <h2 className="text-[17px] font-semibold text-[#14171D]">
                 {lang === "ar" ? "مراجعة واعتماد التفتيش" : "HSE Inspection Review"}
               </h2>
-              <p className="text-[14px] text-slate-600">
+              <p className="text-[14px] text-[#5B564D]">
                 {lang === "ar"
                   ? "راجع الإجابات والأدلة والملاحظات المستخرجة ثم اعتمد التفتيش أو أعده للمفتش مع توضيح السبب."
                   : "Review submitted answers, demo evidence, and derived findings below, then Approve or Return with a clear reason."}
               </p>
             </div>
             <div>
-              <label htmlFor="review-note" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+              <label htmlFor="review-note" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
                 {lang === "ar" ? "ملاحظة المراجعة / سبب الإعادة" : "Review Note / Return Reason"}
               </label>
               <textarea
@@ -272,7 +272,7 @@ export default function InspectionRunnerPage({
                 placeholder={t(lang, "reviewReasonPlaceholder")}
                 className={`${inputCls} min-h-[76px]`}
               />
-              {reviewErr ? <p className="mt-1 text-[13px] font-medium text-red-700">{reviewErr}</p> : null}
+              {reviewErr ? <p className="mt-1 text-[13px] font-medium text-[#B53717]">{reviewErr}</p> : null}
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => handleReview("approved")} className={btnPrimary}>
@@ -290,38 +290,38 @@ export default function InspectionRunnerPage({
         <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
           {/* Left Outline & Accurate Progress */}
           <aside className="space-y-4">
-            <div className="rounded-lg border border-slate-200 bg-white p-5 space-y-3">
+            <div className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-5 space-y-3">
               <div className="flex items-baseline justify-between">
-                <span className="text-[14px] font-semibold text-slate-800">
+                <span className="text-[14px] font-semibold text-[#3D424D]">
                   {t(lang, "progressLabel")}
                 </span>
-                <span className="text-[18px] font-semibold tabular-nums text-[#2554C7]">
+                <span className="text-[18px] font-semibold tabular-nums text-[#121519]">
                   {progress.percent}%
                 </span>
               </div>
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#ECE8DF]">
                 <div
-                  className="h-full bg-[#2554C7] transition-all"
+                  className="h-full bg-[#121519] transition-all"
                   style={{ width: `${progress.percent}%` }}
                 />
               </div>
-              <p className="text-[13px] tabular-nums text-slate-600">
+              <p className="text-[13px] tabular-nums text-[#5B564D]">
                 {progress.answeredCount} / {progress.totalQuestions}{" "}
                 {lang === "ar" ? "إجابات مكتملة" : "questions answered"}
               </p>
-              <p className="text-[13px] tabular-nums text-slate-600">
+              <p className="text-[13px] tabular-nums text-[#5B564D]">
                 {progress.requiredAnsweredCount} / {progress.requiredTotal}{" "}
                 {lang === "ar" ? "حقول إلزامية" : "required complete"}
               </p>
               {progress.flaggedCount > 0 ? (
-                <p className="text-[13px] font-semibold text-amber-800 tabular-nums">
+                <p className="text-[13px] font-semibold text-[#925B0D] tabular-nums">
                   {progress.flaggedCount}{" "}
                   {lang === "ar" ? "إجابة معلّمة كملاحظة" : "flagged for Finding derivation"}
                 </p>
               ) : null}
             </div>
 
-            <nav className="rounded-lg border border-slate-200 bg-white divide-y divide-slate-200" aria-label="Inspection sections">
+            <nav className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] divide-y divide-[#E7E2D7]" aria-label="Inspection sections">
               {template.sections.map((sec, idx) => {
                 const active = idx === activeSectionIdx
                 const secAnswered = sec.questions.filter((q) => {
@@ -341,13 +341,13 @@ export default function InspectionRunnerPage({
                     onClick={() => setActiveSectionIdx(idx)}
                     aria-current={active ? "step" : undefined}
                     className={`flex w-full items-center justify-between gap-2 px-4 py-3.5 text-start text-[14px] transition-colors ${
-                      active ? "bg-blue-50/70 font-semibold text-[#1D44A6]" : "text-slate-700 hover:bg-slate-50"
+                      active ? "bg-[#ECE8DF] font-semibold text-[#121519]" : "text-[#3D424D] hover:bg-[#F5F2EB]"
                     }`}
                   >
                     <span className="min-w-0 truncate">
                       {idx + 1}. {pick(sec.title, lang)}
                     </span>
-                    <span className="shrink-0 text-[12px] tabular-nums text-slate-500">
+                    <span className="shrink-0 text-[12px] tabular-nums text-[#7A756A]">
                       {secAnswered}/{sec.questions.length}
                     </span>
                   </button>
@@ -358,28 +358,28 @@ export default function InspectionRunnerPage({
 
           {/* Active Section Field Runner */}
           <div className="space-y-5">
-            <section className="rounded-lg border border-slate-200 bg-white">
-              <div className="border-b border-slate-200 px-6 py-5">
-                <p className="text-[13px] font-medium text-slate-500">
+            <section className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
+              <div className="border-b border-[#DDD7CA] px-6 py-5">
+                <p className="text-[13px] font-medium text-[#7A756A]">
                   {t(lang, "sectionOf")} {activeSectionIdx + 1} {t(lang, "ofWord")}{" "}
                   {template.sections.length}
                 </p>
-                <h2 className="mt-1 text-[21px] font-semibold text-slate-900">
+                <h2 className="mt-1 text-[21px] font-semibold text-[#14171D]">
                   {pick(currentSection.title, lang)}
                 </h2>
                 {currentSection.description ? (
-                  <p className="mt-1 text-[14px] text-slate-600">{pick(currentSection.description, lang)}</p>
+                  <p className="mt-1 text-[14px] text-[#5B564D]">{pick(currentSection.description, lang)}</p>
                 ) : null}
               </div>
 
-              <div className="divide-y divide-slate-200">
+              <div className="divide-y divide-[#E7E2D7]">
                 {currentSection.questions.map((q, qIdx) => {
                   const ans = getAnswer(q.id)
                   return (
                     <div key={q.id} className="space-y-4 p-6">
                       <div className="space-y-1">
-                        <p className="text-[16px] font-semibold leading-snug text-slate-900">
-                          <span className="tabular-nums text-slate-400">{qIdx + 1}. </span>
+                        <p className="text-[16px] font-semibold leading-snug text-[#14171D]">
+                          <span className="tabular-nums text-[#7A756A]">{qIdx + 1}. </span>
                           {pick(q.label, lang)}
                           {q.required ? (
                             <span className="ms-1 text-red-600" aria-label={t(lang, "required")}>
@@ -388,7 +388,7 @@ export default function InspectionRunnerPage({
                           ) : null}
                         </p>
                         {q.helpText ? (
-                          <p className="text-[14px] text-slate-600">{pick(q.helpText, lang)}</p>
+                          <p className="text-[14px] text-[#5B564D]">{pick(q.helpText, lang)}</p>
                         ) : null}
                       </div>
 
@@ -399,10 +399,10 @@ export default function InspectionRunnerPage({
                             type="button"
                             disabled={!isEditable}
                             onClick={() => updateAnswer(q, { value: true })}
-                            className={`min-h-[48px] min-w-[120px] rounded-md border px-5 text-[15px] font-semibold transition-colors ${
+                            className={`min-h-[48px] min-w-[120px] rounded-[5px] border px-5 text-[15px] font-semibold transition-colors ${
                               ans.value === true
                                 ? "border-emerald-700 bg-emerald-700 text-white"
-                                : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
+                                : "border-[#C9C1B2] bg-[#FAF8F4] text-[#3D424D] hover:bg-[#F5F2EB]"
                             }`}
                           >
                             {lang === "ar" ? "نعم — سليم" : "Yes — Compliant"}
@@ -411,10 +411,10 @@ export default function InspectionRunnerPage({
                             type="button"
                             disabled={!isEditable}
                             onClick={() => updateAnswer(q, { value: false })}
-                            className={`min-h-[48px] min-w-[120px] rounded-md border px-5 text-[15px] font-semibold transition-colors ${
+                            className={`min-h-[48px] min-w-[120px] rounded-[5px] border px-5 text-[15px] font-semibold transition-colors ${
                               ans.value === false
                                 ? "border-red-700 bg-red-700 text-white"
-                                : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
+                                : "border-[#C9C1B2] bg-[#FAF8F4] text-[#3D424D] hover:bg-[#F5F2EB]"
                             }`}
                           >
                             {lang === "ar" ? "لا — غير مطابق" : "No — Non-Compliant"}
@@ -446,7 +446,7 @@ export default function InspectionRunnerPage({
                               </button>
                             </div>
                           ) : null}
-                          <p className="text-[13px] text-slate-500">{t(lang, "evidenceBuilderNotice")}</p>
+                          <p className="text-[13px] text-[#7A756A]">{t(lang, "evidenceBuilderNotice")}</p>
                         </div>
                       ) : (
                         <input
@@ -463,18 +463,18 @@ export default function InspectionRunnerPage({
                       {(ans.evidence?.length ?? 0) > 0 ? (
                         <div className="grid gap-3 sm:grid-cols-2">
                           {ans.evidence?.map((ev) => (
-                            <div key={ev.id} className="overflow-hidden rounded-md border border-slate-200 bg-slate-50">
+                            <div key={ev.id} className="overflow-hidden rounded-[5px] border border-[#DDD7CA] bg-[#F5F2EB]">
                               {ev.dataUrl ? (
                                 <img
                                   src={ev.dataUrl}
                                   alt={ev.fileName}
                                   referrerPolicy="no-referrer"
-                                  className="h-36 w-full bg-white object-contain p-1.5"
+                                  className="h-36 w-full bg-[#FAF8F4] object-contain p-1.5"
                                 />
                               ) : null}
                               <div className="px-3 py-2 text-[13px]">
-                                <p className="truncate font-semibold text-slate-800">{ev.fileName}</p>
-                                <p className="text-slate-600">
+                                <p className="truncate font-semibold text-[#3D424D]">{ev.fileName}</p>
+                                <p className="text-[#5B564D]">
                                   {ev.state === "uploading_simulated"
                                     ? t(lang, "evidenceUploading")
                                     : ev.state === "attached_simulated"
@@ -490,7 +490,7 @@ export default function InspectionRunnerPage({
                       {/* Notes + Optional Demo Evidence Attachment for Non-Photo Questions + Flag Toggle */}
                       <div className="space-y-3 pt-1">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <label className="inline-flex cursor-pointer items-center gap-2 text-[14px] font-medium text-slate-800">
+                          <label className="inline-flex cursor-pointer items-center gap-2 text-[14px] font-medium text-[#3D424D]">
                             <input
                               type="checkbox"
                               disabled={!isEditable}
@@ -498,7 +498,7 @@ export default function InspectionRunnerPage({
                               onChange={(e) => updateAnswer(q, { flaggedAsFinding: e.target.checked })}
                               className="h-4 w-4 accent-red-700"
                             />
-                            <Flag className="h-4 w-4 text-amber-700" aria-hidden="true" />
+                            <Flag className="h-4 w-4 text-[#925B0D]" aria-hidden="true" />
                             <span>{t(lang, "flagAsFinding")}</span>
                           </label>
 
@@ -508,7 +508,7 @@ export default function InspectionRunnerPage({
                               onClick={() =>
                                 attachEvidence(q, `evidence-${q.id}.svg`, SAMPLE_PHOTO_SVG_DATA_URL)
                               }
-                              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2554C7] hover:underline"
+                              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#121519] hover:underline"
                             >
                               <Camera className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>{t(lang, "useSamplePhoto")}</span>
@@ -517,7 +517,7 @@ export default function InspectionRunnerPage({
                         </div>
 
                         {ans.flaggedAsFinding ? (
-                          <div className="space-y-2.5 rounded-md border border-amber-300 bg-amber-50/80 p-3.5">
+                          <div className="space-y-2.5 rounded-[5px] border border-amber-300 bg-[#FBF1DF]/80 p-3.5">
                             <p className="text-[14px] font-medium text-amber-950">
                               {t(lang, "flaggedWillDerive")}
                             </p>
@@ -542,7 +542,7 @@ export default function InspectionRunnerPage({
               </div>
 
               {/* Section Pagination Footer */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDD7CA] bg-[#F5F2EB] px-6 py-4">
                 <button
                   type="button"
                   disabled={activeSectionIdx === 0}
@@ -594,15 +594,15 @@ export default function InspectionRunnerPage({
           </>
         }
       >
-        <div className="space-y-3 text-[15px] text-slate-700">
+        <div className="space-y-3 text-[15px] text-[#3D424D]">
           <p>
             <strong>{t(lang, "progressLabel")}:</strong> {progress.answeredCount} / {progress.totalQuestions} ({progress.percent}%)
           </p>
           <p>
             <strong>{lang === "ar" ? "الملاحظات التي سيتم استخراجها:" : "Findings to be derived:"}</strong>{" "}
-            <span className="tabular-nums font-semibold text-amber-800">{progress.flaggedCount}</span>
+            <span className="tabular-nums font-semibold text-[#925B0D]">{progress.flaggedCount}</span>
           </p>
-          <p className="text-[13px] text-slate-500">{t(lang, "simulatedNote")}</p>
+          <p className="text-[13px] text-[#7A756A]">{t(lang, "simulatedNote")}</p>
         </div>
       </Modal>
     </PrototypeShell>

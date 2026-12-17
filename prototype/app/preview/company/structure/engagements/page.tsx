@@ -120,11 +120,11 @@ export default function CompanyEngagementsPage() {
           body={`${t(lang, "internalSupervisor")}: ${t(lang, "supervisorAccessHint")}.`}
         />
 
-        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-start">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600">
+                <tr className="border-b border-[#DDD7CA] bg-[#F5F2EB] text-[13px] font-semibold text-[#5B564D]">
                   <th className="px-5 py-3.5 text-start">{t(lang, "navPeople")}</th>
                   <th className="px-5 py-3.5 text-start">{lang === "ar" ? "نوع الارتباط" : "Engagement Type"}</th>
                   <th className="px-5 py-3.5 text-start">{lang === "ar" ? "الموقع والوحدة" : "Site & Org Unit"}</th>
@@ -133,44 +133,44 @@ export default function CompanyEngagementsPage() {
                   <th className="px-5 py-3.5 text-start">{t(lang, "filterByStatus")}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-[14px]">
+              <tbody className="divide-y divide-[#E7E2D7] text-[14px]">
                 {engagements.map((eng) => {
                   const person = people.find((p) => p.id === eng.personId)
                   const site = sites.find((s) => s.id === eng.siteId)
                   const ou = orgUnits.find((o) => o.id === eng.orgUnitId)
                   const sup = people.find((p) => p.id === eng.internalSupervisorId)
                   return (
-                    <tr key={eng.id} className="hover:bg-slate-50/70">
+                    <tr key={eng.id} className="hover:bg-[#F5F2EB]/70">
                       <td className="px-5 py-4">
-                        <p className="font-semibold text-slate-900">
+                        <p className="font-semibold text-[#14171D]">
                           {person ? pick(person.displayName, lang) : "—"}
                         </p>
-                        <p className="text-[13px] text-slate-500">
+                        <p className="text-[13px] text-[#7A756A]">
                           {eng.isPrimary ? t(lang, "primaryEngagement") : t(lang, "secondaryEngagement")}
                         </p>
                       </td>
                       <td className="px-5 py-4">
-                        <p className="font-medium text-slate-800">{t(lang, ENGAGEMENT_TYPE_KEYS[eng.type])}</p>
+                        <p className="font-medium text-[#3D424D]">{t(lang, ENGAGEMENT_TYPE_KEYS[eng.type])}</p>
                         {eng.contractorCompany ? (
-                          <p className="text-[13px] text-slate-500">
+                          <p className="text-[13px] text-[#7A756A]">
                             {t(lang, "contractorCompany")}: {eng.contractorCompany}
                           </p>
                         ) : null}
                       </td>
-                      <td className="px-5 py-4 text-slate-700">
+                      <td className="px-5 py-4 text-[#3D424D]">
                         {site ? pick(site.name, lang) : "—"} · {ou ? pick(ou.name, lang) : "—"}
                       </td>
                       <td className="px-5 py-4">
                         {sup ? (
                           <div>
-                            <p className="font-medium text-slate-800">{pick(sup.displayName, lang)}</p>
-                            <p className="text-[12px] text-slate-500">{t(lang, "supervisorAccessHint")}</p>
+                            <p className="font-medium text-[#3D424D]">{pick(sup.displayName, lang)}</p>
+                            <p className="text-[12px] text-[#7A756A]">{t(lang, "supervisorAccessHint")}</p>
                           </div>
                         ) : (
-                          <span className="text-slate-400">{t(lang, "none")}</span>
+                          <span className="text-[#7A756A]">{t(lang, "none")}</span>
                         )}
                       </td>
-                      <td className="px-5 py-4 tabular-nums text-[13px] text-slate-600">
+                      <td className="px-5 py-4 tabular-nums text-[13px] text-[#5B564D]">
                         <bdi dir="ltr">
                           {eng.startDate} {eng.endDate ? `→ ${eng.endDate}` : ""}
                         </bdi>
@@ -206,7 +206,7 @@ export default function CompanyEngagementsPage() {
         <form id="add-eng-form" onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="eng-person" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+              <label htmlFor="eng-person" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
                 {t(lang, "navPeople")} *
               </label>
               <select
@@ -223,7 +223,7 @@ export default function CompanyEngagementsPage() {
               </select>
             </div>
             <div>
-              <label htmlFor="eng-type" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+              <label htmlFor="eng-type" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
                 {lang === "ar" ? "نوع الارتباط" : "Engagement Type"} *
               </label>
               <select
@@ -243,7 +243,7 @@ export default function CompanyEngagementsPage() {
 
           {type === "contractor_worker" ? (
             <div>
-              <label htmlFor="eng-contractor" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+              <label htmlFor="eng-contractor" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
                 {t(lang, "contractorCompany")} *
               </label>
               <input
@@ -259,7 +259,7 @@ export default function CompanyEngagementsPage() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="eng-site" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+              <label htmlFor="eng-site" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
                 {t(lang, "filterBySite")} *
               </label>
               <select
@@ -276,7 +276,7 @@ export default function CompanyEngagementsPage() {
               </select>
             </div>
             <div>
-              <label htmlFor="eng-ou" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+              <label htmlFor="eng-ou" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
                 {t(lang, "navOrgUnits")} *
               </label>
               <select
@@ -295,7 +295,7 @@ export default function CompanyEngagementsPage() {
           </div>
 
           <div>
-            <label htmlFor="eng-sup" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+            <label htmlFor="eng-sup" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
               {t(lang, "internalSupervisor")} ({t(lang, "optional")})
             </label>
             <select
@@ -311,36 +311,36 @@ export default function CompanyEngagementsPage() {
                 </option>
               ))}
             </select>
-            <p className="mt-1 text-[13px] text-slate-500">{t(lang, "supervisorAccessHint")}</p>
+            <p className="mt-1 text-[13px] text-[#7A756A]">{t(lang, "supervisorAccessHint")}</p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="eng-start" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+              <label htmlFor="eng-start" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
                 {lang === "ar" ? "تاريخ البدء" : "Start Date"}
               </label>
               <input id="eng-start" type="date" dir="ltr" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={inputCls} />
             </div>
             <div>
-              <label htmlFor="eng-end" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+              <label htmlFor="eng-end" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
                 {lang === "ar" ? "تاريخ الانتهاء" : "End Date"} ({t(lang, "optional")})
               </label>
               <input id="eng-end" type="date" dir="ltr" value={endDate} onChange={(e) => setEndDate(e.target.value)} className={inputCls} />
             </div>
           </div>
 
-          <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-slate-800">
+          <label className="flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-[#3D424D]">
             <input
               type="checkbox"
               checked={isPrimary}
               onChange={(e) => setIsPrimary(e.target.checked)}
-              className="h-4 w-4 accent-[#2554C7]"
+              className="h-4 w-4 accent-[#121519]"
             />
             <span>{t(lang, "primaryEngagement")}</span>
           </label>
 
           {errors.length > 0 ? (
-            <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-3.5 text-[14px] text-red-900 space-y-1">
+            <div role="alert" className="rounded-[5px] border border-[#F2C3B5] bg-[#FCEAE4] p-3.5 text-[14px] text-red-900 space-y-1">
               {errors.map((err) => (
                 <p key={err}>{errorText(err)}</p>
               ))}

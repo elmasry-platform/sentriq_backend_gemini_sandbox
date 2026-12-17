@@ -23,7 +23,7 @@ export default function TemplatePreviewPage({
   if (!template) {
     return (
       <PrototypeShell space="hse" breadcrumbs={[{ label: t(lang, "navFormsLibrary"), href: "/preview/hse/library" }]}>
-        <p className="text-[15px] text-slate-600">{t(lang, "noResults")}</p>
+        <p className="text-[15px] text-[#5B564D]">{t(lang, "noResults")}</p>
       </PrototypeShell>
     )
   }
@@ -72,28 +72,28 @@ export default function TemplatePreviewPage({
 
         <div className="space-y-5">
           {template.sections.map((section, sIdx) => (
-            <section key={section.id} className="rounded-lg border border-slate-200 bg-white">
-              <div className="border-b border-slate-200 px-5 py-4">
-                <p className="text-[13px] font-medium text-slate-500">
+            <section key={section.id} className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
+              <div className="border-b border-[#DDD7CA] px-5 py-4">
+                <p className="text-[13px] font-medium text-[#7A756A]">
                   {t(lang, "sectionOf")} {sIdx + 1} {t(lang, "ofWord")} {template.sections.length}
                 </p>
-                <h2 className="mt-0.5 text-[18px] font-semibold text-slate-900">
+                <h2 className="mt-0.5 text-[18px] font-semibold text-[#14171D]">
                   {pick(section.title, lang)}
                 </h2>
                 {section.description ? (
-                  <p className="mt-1 text-[14px] text-slate-600">{pick(section.description, lang)}</p>
+                  <p className="mt-1 text-[14px] text-[#5B564D]">{pick(section.description, lang)}</p>
                 ) : null}
               </div>
-              <ol className="divide-y divide-slate-200">
+              <ol className="divide-y divide-[#E7E2D7]">
                 {section.questions.map((q, qIdx) => (
                   <li key={q.id} className="px-5 py-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <p className="text-[15px] font-medium text-slate-900">
-                        <span className="tabular-nums text-slate-400">{qIdx + 1}. </span>
+                      <p className="text-[15px] font-medium text-[#14171D]">
+                        <span className="tabular-nums text-[#7A756A]">{qIdx + 1}. </span>
                         {pick(q.label, lang)}
                         {q.required ? <span className="text-red-600"> *</span> : null}
                       </p>
-                      <span className="text-[13px] text-slate-500">
+                      <span className="text-[13px] text-[#7A756A]">
                         {q.type.replace("_", " ")}
                         {q.triggersFindingWhen
                           ? ` · ${lang === "ar" ? "يستخرج ملاحظة عند الإجابة غير الآمنة" : "Derives Finding if unsafe"}`
@@ -101,7 +101,7 @@ export default function TemplatePreviewPage({
                       </span>
                     </div>
                     {q.helpText ? (
-                      <p className="mt-1 text-[13px] text-slate-500">{pick(q.helpText, lang)}</p>
+                      <p className="mt-1 text-[13px] text-[#7A756A]">{pick(q.helpText, lang)}</p>
                     ) : null}
                   </li>
                 ))}

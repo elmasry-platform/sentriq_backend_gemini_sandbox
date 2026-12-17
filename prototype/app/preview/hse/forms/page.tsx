@@ -75,14 +75,14 @@ export default function CompanyFormsPage() {
         />
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-1 rounded-md border border-slate-200 bg-slate-100 p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-[5px] border border-[#DDD7CA] bg-[#ECE8DF] p-1">
             {(["all", "draft", "in_review", "published", "retired"] as const).map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
                 className={`min-h-[36px] rounded px-3 text-[13px] font-medium whitespace-nowrap ${
-                  statusFilter === st ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                  statusFilter === st ? "bg-[#FAF8F4] text-[#14171D] shadow-sm" : "text-[#5B564D] hover:text-[#14171D]"
                 }`}
               >
                 {st === "all"
@@ -106,15 +106,15 @@ export default function CompanyFormsPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t(lang, "search")}
             aria-label={t(lang, "search")}
-            className="min-h-[42px] w-full rounded-md border border-slate-300 bg-white px-3.5 text-[14px] sm:w-72"
+            className="min-h-[42px] w-full rounded-[5px] border border-[#C9C1B2] bg-[#FAF8F4] px-3.5 text-[14px] sm:w-72"
           />
         </div>
 
-        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-start">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600">
+                <tr className="border-b border-[#DDD7CA] bg-[#F5F2EB] text-[13px] font-semibold text-[#5B564D]">
                   <th className="px-5 py-3.5 text-start">{lang === "ar" ? "النموذج" : "Form Template"}</th>
                   <th className="px-5 py-3.5 text-start">{lang === "ar" ? "الإصدار" : "Version"}</th>
                   <th className="px-5 py-3.5 text-start">{t(lang, "filterByStatus")}</th>
@@ -122,19 +122,19 @@ export default function CompanyFormsPage() {
                   <th className="px-5 py-3.5 text-end">{lang === "ar" ? "الإجراء" : "Actions"}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-[14px]">
+              <tbody className="divide-y divide-[#E7E2D7] text-[14px]">
                 {filtered.map((form) => {
                   const qCount = form.sections.reduce((acc, s) => acc + s.questions.length, 0)
                   return (
-                    <tr key={form.id} className="hover:bg-slate-50/70">
+                    <tr key={form.id} className="hover:bg-[#F5F2EB]/70">
                       <td className="px-5 py-4">
                         <Link
                           href={`/preview/hse/forms/${form.id}/builder`}
-                          className="font-semibold text-slate-900 hover:text-[#2554C7]"
+                          className="font-semibold text-[#14171D] hover:text-[#D9461F]"
                         >
                           {pick(form.title, lang)}
                         </Link>
-                        <p className="mt-0.5 text-[13px] text-slate-500">
+                        <p className="mt-0.5 text-[13px] text-[#7A756A]">
                           {form.sections.length} {lang === "ar" ? "أقسام" : "sections"} · {qCount}{" "}
                           {lang === "ar" ? "أسئلة" : "questions"}
                           {form.sourceTemplateId
@@ -142,18 +142,18 @@ export default function CompanyFormsPage() {
                             : ""}
                         </p>
                       </td>
-                      <td className="px-5 py-4 tabular-nums text-slate-700">v{form.version}</td>
+                      <td className="px-5 py-4 tabular-nums text-[#3D424D]">v{form.version}</td>
                       <td className="px-5 py-4">
                         <StatusLabel status={form.status} lang={lang} />
                       </td>
-                      <td className="px-5 py-4 tabular-nums text-slate-600">
+                      <td className="px-5 py-4 tabular-nums text-[#5B564D]">
                         <bdi dir="ltr">{form.updatedAt}</bdi>
                       </td>
                       <td className="px-5 py-4 text-end">
                         <div className="inline-flex items-center gap-2">
                           <Link
                             href={`/preview/hse/forms/${form.id}/builder`}
-                            className="inline-flex min-h-[36px] items-center rounded-md border border-slate-200 bg-white px-3 text-[13px] font-medium text-slate-800 hover:border-[#2554C7] hover:text-[#2554C7]"
+                            className="inline-flex min-h-[36px] items-center rounded-[5px] border border-[#DDD7CA] bg-[#FAF8F4] px-3 text-[13px] font-medium text-[#3D424D] hover:border-[#121519] hover:text-[#D9461F]"
                           >
                             {capabilities.canEditForms ? t(lang, "edit") : t(lang, "preview")}
                           </Link>
@@ -165,7 +165,7 @@ export default function CompanyFormsPage() {
                                 if (c) router.push(`/preview/hse/forms/${c.id}/builder`)
                               }}
                               title={t(lang, "cloneForm")}
-                              className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 text-[13px] text-slate-700 hover:bg-slate-50"
+                              className="inline-flex min-h-[36px] items-center gap-1 rounded-[5px] border border-[#DDD7CA] bg-[#FAF8F4] px-2.5 text-[13px] text-[#3D424D] hover:bg-[#F5F2EB]"
                             >
                               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>{t(lang, "cloneForm")}</span>
@@ -178,7 +178,7 @@ export default function CompanyFormsPage() {
                 })}
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-5 py-8 text-center text-slate-500">
+                    <td colSpan={5} className="px-5 py-8 text-center text-[#7A756A]">
                       {t(lang, "noResults")}
                     </td>
                   </tr>
@@ -206,19 +206,19 @@ export default function CompanyFormsPage() {
       >
         <form id="create-form" onSubmit={handleCreate} className="space-y-4">
           <div>
-            <label htmlFor="cf-en" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+            <label htmlFor="cf-en" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
               {lang === "ar" ? "عنوان النموذج (بالإنجليزية)" : "Form Title (English)"} *
             </label>
             <input id="cf-en" required value={titleEn} onChange={(e) => setTitleEn(e.target.value)} className={inputCls} />
           </div>
           <div>
-            <label htmlFor="cf-ar" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+            <label htmlFor="cf-ar" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
               {lang === "ar" ? "عنوان النموذج (بالعربية)" : "Form Title (Arabic)"}
             </label>
             <input id="cf-ar" dir="rtl" value={titleAr} onChange={(e) => setTitleAr(e.target.value)} className={inputCls} />
           </div>
           <div>
-            <label htmlFor="cf-cat" className="mb-1.5 block text-[14px] font-semibold text-slate-800">
+            <label htmlFor="cf-cat" className="mb-1.5 block text-[14px] font-semibold text-[#3D424D]">
               {lang === "ar" ? "الفئة" : "Category"}
             </label>
             <select

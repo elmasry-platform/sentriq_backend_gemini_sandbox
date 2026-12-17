@@ -15,7 +15,7 @@ export default function IncidentsPlannedPage() {
       <div className="space-y-6">
       <PageHeader
         meta={
-          <span className="font-medium text-slate-500">
+          <span className="font-medium text-[#7A756A]">
             {lang === "ar" ? "المرحلة 5 · مخطط لاحقاً" : "Phase 5 · Planned Capability"}
           </span>
         }
@@ -46,12 +46,12 @@ export default function IncidentsPlannedPage() {
         }
       />
 
-      <div className="rounded-lg border border-slate-200 bg-white p-8 text-center">
-        <Siren className="mx-auto h-10 w-10 text-slate-400" aria-hidden="true" />
-        <h2 className="mt-4 text-lg font-semibold text-slate-900">
+      <div className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-8 text-center">
+        <Siren className="mx-auto h-10 w-10 text-[#7A756A]" aria-hidden="true" />
+        <h2 className="mt-4 text-lg font-semibold text-[#14171D]">
           {lang === "ar" ? "الإبلاغ عن الحوادث والتحقيق" : "Incident Reporting & Investigation"}
         </h2>
-        <p className="mx-auto mt-2 max-w-xl text-[15px] text-slate-600">
+        <p className="mx-auto mt-2 max-w-xl text-[15px] text-[#5B564D]">
           {lang === "ar"
             ? "ستشمل هذه المرحلة نماذج الإبلاغ الفوري، تصنيف الشدة، التحقيق، وربط الدروس المستفادة بالإجراءات التصحيحية."
             : "Planned capabilities include rapid near-miss reporting, severity classification, root-cause investigation timelines, and corrective action linkage."}

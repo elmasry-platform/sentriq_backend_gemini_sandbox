@@ -5,29 +5,63 @@ import Link from "next/link"
 import { X, AlertTriangle, Info, Lock, ArrowRight, ArrowLeft } from "lucide-react"
 import type { Language, PriorityLevel } from "@/lib/types"
 import { t, type CopyKey } from "@/lib/i18n"
+import { formatEnumLabel } from "@/lib/elite-format"
 
-export function SentriqLogo({ compact = false }: { compact?: boolean }) {
+export function SentriqMark({ size = 28 }: { size?: number }) {
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none">
-      <span
-        className="inline-grid h-8 w-8 place-items-center rounded-md border border-white/20 bg-white/5 text-white"
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 32 32" fill="none" className="h-5 w-5">
-          <path
-            d="M23.5 6.5H13.2a6.7 6.7 0 0 0 0 13.4h5.6a6.7 6.7 0 0 1 0 13.4H8.5"
-            transform="translate(0 -3.9)"
-            stroke="currentColor"
-            strokeWidth="2.1"
-            strokeLinecap="square"
-          />
-          <circle cx="24" cy="4.8" r="2.1" fill="#D46A43" />
-        </svg>
-      </span>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path
+        d="M16 2.2L28.2 9.2V22.8L16 29.8L3.8 22.8V9.2L16 2.2Z"
+        fill="#D9461F"
+        stroke="#EE5F39"
+        strokeWidth="0.8"
+      />
+      <path
+        d="M21.2 11.2H13.4C11.9 11.2 10.8 12.2 10.8 13.5C10.8 14.9 11.9 15.8 13.4 15.8H18.6C20.1 15.8 21.2 16.8 21.2 18.2C21.2 19.6 20.1 20.8 18.6 20.8H10.8"
+        stroke="#FAF8F4"
+        strokeWidth="2.4"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+    </svg>
+  )
+}
+
+export function SentriqLogo({
+  compact = false,
+  tone = "dark",
+  subtitle,
+}: {
+  compact?: boolean
+  tone?: "dark" | "light"
+  subtitle?: string
+}) {
+  const titleCls = tone === "light" ? "text-[#14171D]" : "text-[#FAF8F4]"
+  const subCls = tone === "light" ? "text-[#7A756A]" : "text-[#94A3B8]"
+  return (
+    <span className="inline-flex shrink-0 select-none items-center gap-2.5 whitespace-nowrap">
+      <SentriqMark size={compact ? 26 : 28} />
       {!compact && (
-        <bdi dir="ltr" className="text-[17px] font-semibold tracking-[0.16em] text-white">
-          SENTRIQ<span className="text-[#D46A43]">.</span>
-        </bdi>
+        <span className="flex flex-col leading-none">
+          <bdi
+            dir="ltr"
+            className={`text-[14.5px] font-semibold tracking-[0.14em] ${titleCls}`}
+          >
+            SENTRIQ
+          </bdi>
+          {subtitle ? (
+            <span className={`mt-1 text-[10px] font-normal ${subCls}`}>
+              {subtitle}
+            </span>
+          ) : null}
+        </span>
       )}
     </span>
   )
@@ -47,18 +81,18 @@ export function PageHeader({
   meta?: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
-      <div className="min-w-0 space-y-1.5">
-        {meta ? <div className="text-sm text-slate-500">{meta}</div> : null}
-        <h1 className="text-[26px] font-semibold leading-tight tracking-tight text-slate-900 sm:text-[30px] [text-wrap:balance]">
+    <div className="flex flex-col gap-4 border-b border-[#DDD7CA] pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="min-w-0 space-y-1">
+        {meta ? <div className="sq-kicker">{meta}</div> : null}
+        <h1 className="text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#14171D] sm:text-[26px] [text-wrap:balance]">
           {title}
         </h1>
         {subtitle ? (
-          <p className="max-w-3xl text-[15px] leading-relaxed text-slate-600">{subtitle}</p>
+          <p className="max-w-3xl text-[13.5px] leading-[1.55] text-[#5B564D]">{subtitle}</p>
         ) : null}
       </div>
       {action || secondaryAction ? (
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           {secondaryAction}
           {action}
         </div>
@@ -102,41 +136,44 @@ export function StatusLabel({
   }
 
   const toneMap: Record<string, string> = {
-    active: "text-emerald-800 bg-emerald-50 border-emerald-200",
-    published: "text-emerald-800 bg-emerald-50 border-emerald-200",
-    approved: "text-emerald-800 bg-emerald-50 border-emerald-200",
-    resolved: "text-emerald-800 bg-emerald-50 border-emerald-200",
-    closed: "text-emerald-800 bg-emerald-50 border-emerald-200",
-    accepted: "text-emerald-800 bg-emerald-50 border-emerald-200",
-    in_progress: "text-blue-800 bg-blue-50 border-blue-200",
-    submitted: "text-blue-800 bg-blue-50 border-blue-200",
-    in_review: "text-blue-800 bg-blue-50 border-blue-200",
-    action_assigned: "text-blue-800 bg-blue-50 border-blue-200",
-    closure_requested: "text-amber-900 bg-amber-50 border-amber-200",
-    pending: "text-amber-900 bg-amber-50 border-amber-200",
-    open: "text-amber-900 bg-amber-50 border-amber-200",
-    returned: "text-red-800 bg-red-50 border-red-200",
-    suspended: "text-red-800 bg-red-50 border-red-200",
-    revoked: "text-red-800 bg-red-50 border-red-200",
-    expired: "text-red-800 bg-red-50 border-red-200",
-    restricted: "text-slate-700 bg-slate-100 border-slate-200",
-    not_subscribed: "text-slate-600 bg-slate-100 border-slate-200",
-    draft: "text-slate-700 bg-slate-100 border-slate-200",
-    retired: "text-slate-600 bg-slate-100 border-slate-200",
-    inactive: "text-slate-600 bg-slate-100 border-slate-200",
+    active: "text-[#0F5D47] bg-[#E4F4EE] border-[#B6E0D1]",
+    published: "text-[#0F5D47] bg-[#E4F4EE] border-[#B6E0D1]",
+    approved: "text-[#0F5D47] bg-[#E4F4EE] border-[#B6E0D1]",
+    resolved: "text-[#0F5D47] bg-[#E4F4EE] border-[#B6E0D1]",
+    closed: "text-[#0F5D47] bg-[#E4F4EE] border-[#B6E0D1]",
+    accepted: "text-[#0F5D47] bg-[#E4F4EE] border-[#B6E0D1]",
+    in_progress: "text-[#14171D] bg-[#ECE8DF] border-[#C9C1B2]",
+    submitted: "text-[#14171D] bg-[#ECE8DF] border-[#C9C1B2]",
+    in_review: "text-[#925B0D] bg-[#FBF1DF] border-[#E7CFA1]",
+    under_review: "text-[#925B0D] bg-[#FBF1DF] border-[#E7CFA1]",
+    action_assigned: "text-[#925B0D] bg-[#FBF1DF] border-[#E7CFA1]",
+    closure_requested: "text-[#925B0D] bg-[#FBF1DF] border-[#E7CFA1]",
+    pending: "text-[#925B0D] bg-[#FBF1DF] border-[#E7CFA1]",
+    open: "text-[#B53717] bg-[#FCEAE4] border-[#F2C3B5]",
+    returned: "text-[#B53717] bg-[#FCEAE4] border-[#F2C3B5]",
+    suspended: "text-[#B53717] bg-[#FCEAE4] border-[#F2C3B5]",
+    revoked: "text-[#B53717] bg-[#FCEAE4] border-[#F2C3B5]",
+    expired: "text-[#B53717] bg-[#FCEAE4] border-[#F2C3B5]",
+    restricted: "text-[#5B564D] bg-[#ECE8DF] border-[#DDD7CA]",
+    not_subscribed: "text-[#5B564D] bg-[#ECE8DF] border-[#DDD7CA]",
+    draft: "text-[#5B564D] bg-[#ECE8DF] border-[#DDD7CA]",
+    retired: "text-[#7A756A] bg-[#ECE8DF] border-[#DDD7CA]",
+    inactive: "text-[#7A756A] bg-[#ECE8DF] border-[#DDD7CA]",
   }
 
-  const label = keyMap[status] ? t(lang, keyMap[status]) : status
-  const tone = toneMap[status] ?? "text-slate-700 bg-slate-100 border-slate-200"
+  const label = keyMap[status] ? t(lang, keyMap[status]) : formatEnumLabel(status, lang)
+  const tone = toneMap[status] ?? "text-[#5B564D] bg-[#ECE8DF] border-[#DDD7CA]"
 
   return (
-    <span className="inline-flex items-center gap-2 whitespace-nowrap">
-      <span className={`inline-flex items-center rounded border px-2 py-0.5 text-[13px] font-medium ${tone}`}>
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+      <span
+        className={`inline-flex items-center rounded-[5px] border px-2 py-0.5 text-[12px] font-medium ${tone}`}
+      >
         {label}
       </span>
       {overdue ? (
-        <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-red-700">
-          <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#F2C3B5] bg-[#FCEAE4] px-2 py-0.5 text-[11.5px] font-medium text-[#B53717]">
+          <AlertTriangle className="h-3 w-3" aria-hidden="true" />
           {t(lang, "statusOverdue")}
         </span>
       ) : null}
@@ -152,12 +189,12 @@ export function PriorityLabel({ priority, lang }: { priority: PriorityLevel; lan
     low: "priorityLow",
   }
   const clsMap: Record<PriorityLevel, string> = {
-    critical: "text-red-800 font-semibold",
-    high: "text-orange-800 font-semibold",
-    medium: "text-amber-800 font-medium",
-    low: "text-slate-600 font-medium",
+    critical: "rounded-[5px] border border-[#F2C3B5] bg-[#FCEAE4] px-2 py-0.5 text-[12px] font-medium text-[#B53717]",
+    high: "rounded-[5px] border border-[#E7CFA1] bg-[#FBF1DF] px-2 py-0.5 text-[12px] font-medium text-[#925B0D]",
+    medium: "rounded-[5px] border border-[#DDD7CA] bg-[#ECE8DF] px-2 py-0.5 text-[12px] font-medium text-[#3D424D]",
+    low: "rounded-[5px] border border-[#DDD7CA] bg-[#FAF8F4] px-2 py-0.5 text-[12px] font-normal text-[#7A756A]",
   }
-  return <span className={`text-[14px] whitespace-nowrap ${clsMap[priority]}`}>{t(lang, keyMap[priority])}</span>
+  return <span className={`inline-flex items-center whitespace-nowrap ${clsMap[priority]}`}>{t(lang, keyMap[priority])}</span>
 }
 
 export function EmptyState({
@@ -170,9 +207,9 @@ export function EmptyState({
   action?: React.ReactNode
 }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-6 py-10 text-center">
-      <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-      <p className="mx-auto mt-2 max-w-xl text-[15px] text-slate-600">{description}</p>
+    <div className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] px-6 py-10 text-center">
+      <h2 className="text-[16px] font-semibold text-[#14171D]">{title}</h2>
+      <p className="mx-auto mt-1.5 max-w-xl text-[13.5px] leading-relaxed text-[#5B564D]">{description}</p>
       {action ? <div className="mt-5 flex justify-center">{action}</div> : null}
     </div>
   )
@@ -188,13 +225,13 @@ export function RestrictedNotice({
   lang: Language
 }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-slate-50 p-5">
+    <div className="rounded-[6px] border border-[#DDD7CA] bg-[#F5F2EB] p-5">
       <div className="flex items-start gap-3">
-        <Lock className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#5B564D]" aria-hidden="true" />
         <div className="space-y-1">
-          <p className="text-[15px] font-semibold text-slate-900">{title}</p>
-          <p className="text-[14px] text-slate-600">{detail}</p>
-          <p className="text-[13px] text-slate-500">{t(lang, "serverAuthReminder")}</p>
+          <p className="text-[14.5px] font-semibold text-[#14171D]">{title}</p>
+          <p className="text-[13.5px] text-[#5B564D]">{detail}</p>
+          <p className="text-[12px] text-[#7A756A]">{t(lang, "serverAuthReminder")}</p>
         </div>
       </div>
     </div>
@@ -212,17 +249,17 @@ export function InfoBanner({
 }) {
   const toneCls =
     tone === "amber"
-      ? "border-amber-200 bg-amber-50/80 text-amber-950"
+      ? "border-[#E7CFA1] bg-[#FBF1DF] text-[#784A0A]"
       : tone === "blue"
-        ? "border-blue-200 bg-blue-50/70 text-slate-900"
-        : "border-slate-200 bg-slate-50 text-slate-800"
+        ? "border-[#C9C1B2] bg-[#F5F2EB] text-[#14171D]"
+        : "border-[#DDD7CA] bg-[#F5F2EB] text-[#14171D]"
   return (
-    <div className={`rounded-lg border px-4 py-3.5 text-[14px] ${toneCls}`}>
-      <div className="flex items-start gap-3">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />
+    <div className={`rounded-[6px] border px-4 py-3 text-[13.5px] ${toneCls}`}>
+      <div className="flex items-start gap-2.5">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 opacity-75" aria-hidden="true" />
         <div>
-          <p className="font-semibold">{title}</p>
-          <p className="mt-0.5 leading-relaxed opacity-90">{body}</p>
+          <p className="font-medium">{title}</p>
+          <p className="mt-0.5 text-[13px] leading-relaxed opacity-90">{body}</p>
         </div>
       </div>
     </div>
@@ -257,31 +294,31 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0E1013]/55 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
-      <div className="flex max-h-[90vh] w-full max-w-xl flex-col rounded-lg border border-slate-200 bg-white shadow-xl">
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-4">
+      <div className="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-[8px] border border-[#C9C1B2] bg-[#FAF8F4] shadow-xl">
+        <div className="flex items-start justify-between gap-4 border-b border-[#DDD7CA] bg-[#F5F2EB] px-6 py-4">
           <div>
-            <h2 id="modal-title" className="text-lg font-semibold text-slate-900">
+            <h2 id="modal-title" className="text-[16px] font-semibold text-[#14171D]">
               {title}
             </h2>
-            {description ? <p className="mt-1 text-[14px] text-slate-600">{description}</p> : null}
+            {description ? <p className="mt-1 text-[13px] text-[#5B564D]">{description}</p> : null}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] border border-transparent text-[#5B564D] hover:border-[#C9C1B2] hover:bg-[#FAF8F4] hover:text-[#14171D]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
         <div className="overflow-y-auto px-6 py-5">{children}</div>
         {footer ? (
-          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#DDD7CA] bg-[#F5F2EB] px-6 py-3.5">
             {footer}
           </div>
         ) : null}
@@ -308,7 +345,24 @@ export function PrimaryLinkButton({
   return (
     <Link
       href={href}
-      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md bg-[#2554C7] px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#1D44A6] whitespace-nowrap shrink-0"
+      className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[5px] bg-[#14171D] px-3.5 py-2 text-[13px] font-medium text-[#FAF8F4] transition-colors hover:bg-[#232731]"
+    >
+      {children}
+    </Link>
+  )
+}
+
+export function VermilionLinkButton({
+  href,
+  children,
+}: {
+  href: string
+  children: React.ReactNode
+}) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[5px] bg-[#D9461F] px-3.5 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#B83817]"
     >
       {children}
     </Link>
@@ -325,7 +379,7 @@ export function SecondaryLinkButton({
   return (
     <Link
       href={href}
-      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-[14px] font-medium text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+      className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[5px] border border-[#C9C1B2] bg-[#FAF8F4] px-3.5 py-2 text-[13px] font-medium text-[#14171D] transition-colors hover:bg-[#ECE8DF]"
     >
       {children}
     </Link>
@@ -333,16 +387,19 @@ export function SecondaryLinkButton({
 }
 
 export const btnPrimary =
-  "inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md bg-[#2554C7] px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#1D44A6] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0"
+  "inline-flex min-h-[36px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[5px] bg-[#14171D] px-3.5 py-2 text-[13px] font-medium text-[#FAF8F4] transition-colors hover:bg-[#232731] disabled:cursor-not-allowed disabled:opacity-45"
+
+export const btnVermilion =
+  "inline-flex min-h-[36px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[5px] bg-[#D9461F] px-3.5 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#B83817] disabled:cursor-not-allowed disabled:opacity-45"
 
 export const btnSecondary =
-  "inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-[14px] font-medium text-slate-800 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0"
+  "inline-flex min-h-[36px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[5px] border border-[#C9C1B2] bg-[#FAF8F4] px-3.5 py-2 text-[13px] font-medium text-[#14171D] transition-colors hover:bg-[#ECE8DF] disabled:cursor-not-allowed disabled:opacity-45"
 
 export const btnDanger =
-  "inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-red-300 bg-red-50 px-4 py-2 text-[14px] font-semibold text-red-800 transition-colors hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0"
+  "inline-flex min-h-[36px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[5px] border border-[#F2C3B5] bg-[#FCEAE4] px-3.5 py-2 text-[13px] font-medium text-[#B53717] transition-colors hover:bg-[#F9D9CE] disabled:cursor-not-allowed disabled:opacity-45"
 
 export const inputCls =
-  "w-full min-h-[42px] rounded-md border border-slate-300 bg-white px-3.5 py-2 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-[#2554C7] focus:outline-none"
+  "w-full min-h-[38px] rounded-[5px] border border-[#C9C1B2] bg-[#FAF8F4] px-3 py-2 text-[13.5px] text-[#14171D] placeholder:text-[#7A756A] focus:border-[#14171D] focus:outline-none"
 
 export const selectCls =
-  "min-h-[42px] rounded-md border border-slate-300 bg-white px-3 py-2 text-[14px] text-slate-900 focus:border-[#2554C7] focus:outline-none"
+  "min-h-[38px] rounded-[5px] border border-[#C9C1B2] bg-[#FAF8F4] px-3 py-2 text-[13px] font-medium text-[#14171D] focus:border-[#14171D] focus:outline-none"

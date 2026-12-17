@@ -15,7 +15,7 @@ export default function HazardsRiskPlannedPage() {
       <div className="space-y-6">
       <PageHeader
         meta={
-          <span className="font-medium text-slate-500">
+          <span className="font-medium text-[#7A756A]">
             {lang === "ar" ? "المرحلة 4 · مخطط لاحقاً" : "Phase 4 · Planned Capability"}
           </span>
         }
@@ -46,12 +46,12 @@ export default function HazardsRiskPlannedPage() {
         }
       />
 
-      <div className="rounded-lg border border-slate-200 bg-white p-8 text-center">
-        <ShieldAlert className="mx-auto h-10 w-10 text-slate-400" aria-hidden="true" />
-        <h2 className="mt-4 text-lg font-semibold text-slate-900">
+      <div className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-8 text-center">
+        <ShieldAlert className="mx-auto h-10 w-10 text-[#7A756A]" aria-hidden="true" />
+        <h2 className="mt-4 text-lg font-semibold text-[#14171D]">
           {lang === "ar" ? "سجل المخاطر والتقييم الميداني" : "Site Hazard Register & Risk Assessment"}
         </h2>
-        <p className="mx-auto mt-2 max-w-xl text-[15px] text-slate-600">
+        <p className="mx-auto mt-2 max-w-xl text-[15px] text-[#5B564D]">
           {lang === "ar"
             ? "ستتيح هذه الوحدة ربط المخاطر بالمواقع والوحدات التنظيمية وتوليد إجراءات وقائية قابلة للتتبع."
             : "Planned capabilities include Site-scoped hazard registers, likelihood-by-severity scoring, hierarchy of controls, and preventive action tracking."}

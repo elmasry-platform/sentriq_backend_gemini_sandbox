@@ -92,13 +92,13 @@ export default function PlatformAccessGovernancePage() {
           return (
             <section
               key={item.title}
-              className="rounded-lg border border-slate-200 bg-white p-6 space-y-2.5"
+              className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-6 space-y-2.5"
             >
-              <div className="flex items-center gap-2.5 text-slate-900">
-                <Icon className="h-5 w-5 text-[#2554C7]" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 text-[#14171D]">
+                <Icon className="h-5 w-5 text-[#121519]" aria-hidden="true" />
                 <h2 className="text-[16px] font-semibold">{item.title}</h2>
               </div>
-              <p className="text-[14px] leading-relaxed text-slate-600">{item.body}</p>
+              <p className="text-[14px] leading-relaxed text-[#5B564D]">{item.body}</p>
             </section>
           )
         })}

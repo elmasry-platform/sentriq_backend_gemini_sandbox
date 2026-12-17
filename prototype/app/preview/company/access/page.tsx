@@ -47,11 +47,11 @@ export default function CompanyAccessPage() {
 
         <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
           {/* Person List */}
-          <div className="rounded-lg border border-slate-200 bg-white">
-            <div className="border-b border-slate-200 px-4 py-3.5">
-              <h2 className="text-[15px] font-semibold text-slate-900">{t(lang, "navPeople")}</h2>
+          <div className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
+            <div className="border-b border-[#DDD7CA] px-4 py-3.5">
+              <h2 className="text-[15px] font-semibold text-[#14171D]">{t(lang, "navPeople")}</h2>
             </div>
-            <div className="divide-y divide-slate-200">
+            <div className="divide-y divide-[#E7E2D7]">
               {people.map((person) => {
                 const active = person.id === selectedPerson?.id
                 return (
@@ -61,11 +61,11 @@ export default function CompanyAccessPage() {
                     onClick={() => setSelectedPersonId(person.id)}
                     aria-current={active ? "true" : undefined}
                     className={`w-full px-4 py-3.5 text-start transition-colors ${
-                      active ? "bg-blue-50/70 text-[#1D44A6]" : "hover:bg-slate-50"
+                      active ? "bg-[#ECE8DF] text-[#121519]" : "hover:bg-[#F5F2EB]"
                     }`}
                   >
                     <p className="text-[15px] font-semibold">{pick(person.displayName, lang)}</p>
-                    <p className="text-[13px] text-slate-500">{pick(person.jobTitle, lang)}</p>
+                    <p className="text-[13px] text-[#7A756A]">{pick(person.jobTitle, lang)}</p>
                   </button>
                 )
               })}
@@ -74,12 +74,12 @@ export default function CompanyAccessPage() {
 
           {/* Capability Editor */}
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-5 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] px-5 py-4">
               <div>
-                <h2 className="text-[18px] font-semibold text-slate-900">
+                <h2 className="text-[18px] font-semibold text-[#14171D]">
                   {selectedPerson ? pick(selectedPerson.displayName, lang) : "—"}
                 </h2>
-                <p className="text-[14px] text-slate-600">
+                <p className="text-[14px] text-[#5B564D]">
                   {selectedPerson ? pick(selectedPerson.jobTitle, lang) : ""} ·{" "}
                   <bdi dir="ltr">{selectedPerson?.email}</bdi>
                 </p>
@@ -87,7 +87,7 @@ export default function CompanyAccessPage() {
               <button
                 type="button"
                 onClick={() => setShowScopes((v) => !v)}
-                className="inline-flex min-h-[38px] items-center gap-2 rounded-md border border-slate-300 bg-white px-3.5 text-[14px] font-medium text-slate-800 hover:bg-slate-50"
+                className="inline-flex min-h-[38px] items-center gap-2 rounded-[5px] border border-[#C9C1B2] bg-[#FAF8F4] px-3.5 text-[14px] font-medium text-[#3D424D] hover:bg-[#F5F2EB]"
               >
                 <span>{t(lang, "advancedScope")}</span>
                 {showScopes ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -95,21 +95,21 @@ export default function CompanyAccessPage() {
             </div>
 
             {personRules.length === 0 ? (
-              <div className="rounded-lg border border-slate-200 bg-white p-6 text-[15px] text-slate-600">
+              <div className="rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4] p-6 text-[15px] text-[#5B564D]">
                 {lang === "ar"
                   ? "يرث هذا العضو الصلاحيات الافتراضية لدوره دون استثناءات صريحة حالياً."
                   : "This member currently inherits default role permissions with no explicit overrides."}
               </div>
             ) : (
-              <div className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+              <div className="divide-y divide-[#E7E2D7] rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
                 {personRules.map((rule) => {
                   const effective = evaluateEffectivePermission(personRules, rule.capabilityKey, todayIso)
                   return (
                     <div key={rule.id} className="space-y-3 p-5">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1">
-                          <p className="text-[15px] font-semibold text-slate-900">{pick(rule.label, lang)}</p>
-                          <p className="text-[13px] text-slate-500">
+                          <p className="text-[15px] font-semibold text-[#14171D]">{pick(rule.label, lang)}</p>
+                          <p className="text-[13px] text-[#7A756A]">
                             {pick(scopeLabels[rule.scopeLevel], lang)}
                             {rule.scopeTargetName ? ` · ${pick(rule.scopeTargetName, lang)}` : ""}
                             {rule.expiresAt ? (
@@ -122,7 +122,7 @@ export default function CompanyAccessPage() {
                         </div>
 
                         {/* 3-State Segmented Control */}
-                        <div className="inline-flex rounded-md border border-slate-200 bg-slate-100 p-1 shrink-0">
+                        <div className="inline-flex rounded-[5px] border border-[#DDD7CA] bg-[#ECE8DF] p-1 shrink-0">
                           {(["inherited", "allowed", "denied"] as PermissionState[]).map((st) => {
                             const active = rule.state === st
                             const lbl =
@@ -142,9 +142,9 @@ export default function CompanyAccessPage() {
                                     ? st === "denied"
                                       ? "bg-red-700 text-white"
                                       : st === "allowed"
-                                        ? "bg-[#2554C7] text-white"
-                                        : "bg-white text-slate-900 shadow-sm"
-                                    : "text-slate-600 hover:text-slate-900 disabled:opacity-50"
+                                        ? "bg-[#121519] text-white"
+                                        : "bg-[#FAF8F4] text-[#14171D] shadow-sm"
+                                    : "text-[#5B564D] hover:text-[#14171D] disabled:opacity-50"
                                 }`}
                               >
                                 {lbl}
@@ -156,12 +156,12 @@ export default function CompanyAccessPage() {
 
                       {/* Effective result explanation */}
                       <div className="flex flex-wrap items-center gap-2 text-[13px]">
-                        <span className="font-medium text-slate-600">
+                        <span className="font-medium text-[#5B564D]">
                           {lang === "ar" ? "النتيجة الفعلية:" : "Effective result:"}
                         </span>
                         <span
                           className={`font-semibold ${
-                            effective.allowed ? "text-emerald-700" : "text-red-700"
+                            effective.allowed ? "text-[#0F5D47]" : "text-[#B53717]"
                           }`}
                         >
                           {effective.allowed
@@ -173,7 +173,7 @@ export default function CompanyAccessPage() {
                               : "Denied / Restricted"}
                         </span>
                         {effective.reasonKey === "task_deny_overrides_broader_allow" ? (
-                          <span className="inline-flex items-center gap-1 text-red-700">
+                          <span className="inline-flex items-center gap-1 text-[#B53717]">
                             <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>
                               {lang === "ar"
@@ -185,7 +185,7 @@ export default function CompanyAccessPage() {
                       </div>
 
                       {showScopes && rule.note ? (
-                        <p className="rounded bg-slate-50 px-3 py-2 text-[13px] text-slate-600">
+                        <p className="rounded bg-[#F5F2EB] px-3 py-2 text-[13px] text-[#5B564D]">
                           {rule.note}
                         </p>
                       ) : null}

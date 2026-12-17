@@ -99,10 +99,10 @@ export default function PlatformCompaniesPage() {
         }
       />
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
         <table className="w-full min-w-[720px] border-collapse text-start">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600">
+            <tr className="border-b border-[#DDD7CA] bg-[#F5F2EB] text-[13px] font-semibold text-[#5B564D]">
               <th className="px-4 py-3 text-start">{lang === "ar" ? "الشركة" : "Company"}</th>
               <th className="px-4 py-3 text-start">{lang === "ar" ? "المدير الأعلى" : "Superadmin"}</th>
               <th className="px-4 py-3 text-start">{lang === "ar" ? "الوحدات النشطة" : "Active Modules"}</th>
@@ -110,7 +110,7 @@ export default function PlatformCompaniesPage() {
               <th className="px-4 py-3 text-end">{lang === "ar" ? "إجراءات" : "Actions"}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 text-[14px]">
+          <tbody className="divide-y divide-[#E7E2D7] text-[14px]">
             {companies.map((company) => {
               const activeMods = allEntitlements.filter(
                 (e) =>
@@ -119,23 +119,23 @@ export default function PlatformCompaniesPage() {
                   e.status === "active"
               ).length
               return (
-                <tr key={company.id} className="hover:bg-slate-50/70">
+                <tr key={company.id} className="hover:bg-[#F5F2EB]/70">
                   <td className="px-4 py-3.5">
                     <Link
                       href={`/preview/platform/companies/${company.id}`}
-                      className="font-semibold text-slate-900 hover:text-[#2554C7]"
+                      className="font-semibold text-[#14171D] hover:text-[#D9461F]"
                     >
                       {pick(company.name, lang)}
                     </Link>
-                    <p className="text-[12px] text-slate-500">
+                    <p className="text-[12px] text-[#7A756A]">
                       <bdi dir="ltr">{company.code}</bdi> · {pick(company.industry, lang)} ·{" "}
                       {pick(company.region, lang)}
                     </p>
                   </td>
-                  <td className="px-4 py-3.5 text-slate-700">
+                  <td className="px-4 py-3.5 text-[#3D424D]">
                     <bdi dir="ltr">{company.superadminEmail}</bdi>
                   </td>
-                  <td className="px-4 py-3.5 tabular-nums text-slate-700">{activeMods}</td>
+                  <td className="px-4 py-3.5 tabular-nums text-[#3D424D]">{activeMods}</td>
                   <td className="px-4 py-3.5">
                     <StatusLabel status={company.status} lang={lang} />
                   </td>
@@ -143,14 +143,14 @@ export default function PlatformCompaniesPage() {
                     <div className="inline-flex flex-wrap items-center justify-end gap-2">
                       <Link
                         href={`/preview/platform/companies/${company.id}`}
-                        className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-[13px] font-medium text-slate-700 hover:bg-slate-50"
+                        className="rounded border border-[#C9C1B2] bg-[#FAF8F4] px-2.5 py-1.5 text-[13px] font-medium text-[#3D424D] hover:bg-[#F5F2EB]"
                       >
                         {t(lang, "grantModule")}
                       </Link>
                       <button
                         type="button"
                         onClick={() => toggleCompanyStatus(company.id)}
-                        className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-[13px] font-medium text-slate-700 hover:bg-slate-50"
+                        className="rounded border border-[#C9C1B2] bg-[#FAF8F4] px-2.5 py-1.5 text-[13px] font-medium text-[#3D424D] hover:bg-[#F5F2EB]"
                       >
                         {company.status === "active"
                           ? lang === "ar"
@@ -163,7 +163,7 @@ export default function PlatformCompaniesPage() {
                       <button
                         type="button"
                         onClick={() => openWorkspace(company.id)}
-                        className="inline-flex items-center gap-1 rounded bg-[#2554C7] px-3 py-1.5 text-[13px] font-medium text-white hover:bg-[#1D44A6]"
+                        className="inline-flex items-center gap-1 rounded bg-[#121519] px-3 py-1.5 text-[13px] font-medium text-white hover:bg-[#1B2028]"
                       >
                         {t(lang, "enterCompanyWorkspace")}
                         <DirectionalArrow lang={lang} className="h-3.5 w-3.5" />
@@ -199,7 +199,7 @@ export default function PlatformCompaniesPage() {
       >
         <form id="create-company-form" onSubmit={handleCreate} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "اسم الشركة (إنجليزي)" : "Company Name (English)"}
             </label>
             <input
@@ -211,7 +211,7 @@ export default function PlatformCompaniesPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "اسم الشركة (عربي)" : "Company Name (Arabic)"}
             </label>
             <input
@@ -223,7 +223,7 @@ export default function PlatformCompaniesPage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+              <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
                 {lang === "ar" ? "القطاع" : "Industry"}
               </label>
               <input
@@ -233,7 +233,7 @@ export default function PlatformCompaniesPage() {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+              <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
                 {lang === "ar" ? "المنطقة" : "Region"}
               </label>
               <input
@@ -244,7 +244,7 @@ export default function PlatformCompaniesPage() {
             </div>
           </div>
           <div>
-            <label className="mb-1.5 block text-[14px] font-medium text-slate-800">
+            <label className="mb-1.5 block text-[14px] font-medium text-[#3D424D]">
               {lang === "ar" ? "بريد المدير الأعلى الأولي" : "Initial Superadmin Email"}
             </label>
             <input

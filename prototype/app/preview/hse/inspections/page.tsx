@@ -54,7 +54,7 @@ export default function InspectionsRegisterPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t(lang, "search")}
             aria-label={t(lang, "search")}
-            className="min-h-[42px] rounded-md border border-slate-300 bg-white px-3.5 text-[14px]"
+            className="min-h-[42px] rounded-[5px] border border-[#C9C1B2] bg-[#FAF8F4] px-3.5 text-[14px]"
           />
           <select
             value={statusFilter}
@@ -92,12 +92,12 @@ export default function InspectionsRegisterPage() {
           </select>
         </div>
 
-        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-[6px] border border-[#DDD7CA] bg-[#FAF8F4]">
           {/* Desktop Table */}
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full border-collapse text-start">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-[13px] font-semibold text-slate-600">
+                <tr className="border-b border-[#DDD7CA] bg-[#F5F2EB] text-[13px] font-semibold text-[#5B564D]">
                   <th className="px-5 py-3.5 text-start">{lang === "ar" ? "التفتيش" : "Inspection"}</th>
                   <th className="px-5 py-3.5 text-start">{t(lang, "filterBySite")}</th>
                   <th className="px-5 py-3.5 text-start">{lang === "ar" ? "المفتش" : "Inspector"}</th>
@@ -106,46 +106,46 @@ export default function InspectionsRegisterPage() {
                   <th className="px-5 py-3.5 text-end">{lang === "ar" ? "الخطوة التالية" : "Next Action"}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-[14px]">
+              <tbody className="divide-y divide-[#E7E2D7] text-[14px]">
                 {filtered.map((insp) => {
                   const site = sites.find((s) => s.id === insp.siteId)
                   const tpl = companyForms.find((f) => f.id === insp.templateId)
                   const inspector = people.find((p) => p.id === insp.inspectorPersonId)
                   const derivedCount = findings.filter((f) => f.inspectionId === insp.id).length
                   return (
-                    <tr key={insp.id} className="hover:bg-slate-50/70">
+                    <tr key={insp.id} className="hover:bg-[#F5F2EB]/70">
                       <td className="px-5 py-4">
                         <Link
                           href={`/preview/hse/inspections/${insp.id}`}
-                          className="font-semibold text-slate-900 hover:text-[#2554C7]"
+                          className="font-semibold text-[#14171D] hover:text-[#D9461F]"
                         >
                           {pick(insp.title, lang)}
                         </Link>
-                        <p className="mt-0.5 text-[13px] text-slate-500">
+                        <p className="mt-0.5 text-[13px] text-[#7A756A]">
                           <bdi dir="ltr">{insp.referenceCode}</bdi> ·{" "}
                           {tpl ? pick(tpl.title, lang) : "—"}
                           {derivedCount > 0 ? ` · ${derivedCount} ${t(lang, "navFindings")}` : ""}
                         </p>
                       </td>
-                      <td className="px-5 py-4 font-medium text-slate-800">
+                      <td className="px-5 py-4 font-medium text-[#3D424D]">
                         {site ? pick(site.name, lang) : "—"}
                       </td>
-                      <td className="px-5 py-4 text-slate-700">
+                      <td className="px-5 py-4 text-[#3D424D]">
                         {inspector ? pick(inspector.displayName, lang) : "—"}
                       </td>
                       <td className="px-5 py-4">
                         <StatusLabel status={insp.status} lang={lang} />
                         {insp.reviewStage ? (
-                          <p className="mt-1 text-[12px] text-slate-500">{pick(insp.reviewStage, lang)}</p>
+                          <p className="mt-1 text-[12px] text-[#7A756A]">{pick(insp.reviewStage, lang)}</p>
                         ) : null}
                       </td>
-                      <td className="px-5 py-4 tabular-nums text-slate-600">
+                      <td className="px-5 py-4 tabular-nums text-[#5B564D]">
                         <bdi dir="ltr">{insp.updatedAt}</bdi>
                       </td>
                       <td className="px-5 py-4 text-end">
                         <Link
                           href={`/preview/hse/inspections/${insp.id}`}
-                          className="inline-flex min-h-[36px] items-center rounded-md border border-slate-200 bg-white px-3 text-[13px] font-semibold text-[#2554C7] hover:border-[#2554C7]"
+                          className="inline-flex min-h-[36px] items-center rounded-[5px] border border-[#DDD7CA] bg-[#FAF8F4] px-3 text-[13px] font-semibold text-[#121519] hover:border-[#121519]"
                         >
                           {insp.status === "in_progress" || insp.status === "returned"
                             ? lang === "ar"
@@ -163,7 +163,7 @@ export default function InspectionsRegisterPage() {
                 })}
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-5 py-8 text-center text-slate-500">
+                    <td colSpan={6} className="px-5 py-8 text-center text-[#7A756A]">
                       {t(lang, "noResults")}
                     </td>
                   </tr>
@@ -173,20 +173,20 @@ export default function InspectionsRegisterPage() {
           </div>
 
           {/* Mobile Stacked Cards */}
-          <div className="divide-y divide-slate-200 md:hidden">
+          <div className="divide-y divide-[#E7E2D7] md:hidden">
             {filtered.map((insp) => {
               const site = sites.find((s) => s.id === insp.siteId)
               return (
                 <Link
                   key={insp.id}
                   href={`/preview/hse/inspections/${insp.id}`}
-                  className="block space-y-2 p-4 hover:bg-slate-50"
+                  className="block space-y-2 p-4 hover:bg-[#F5F2EB]"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-[15px] font-semibold text-slate-900">{pick(insp.title, lang)}</p>
+                    <p className="text-[15px] font-semibold text-[#14171D]">{pick(insp.title, lang)}</p>
                     <StatusLabel status={insp.status} lang={lang} />
                   </div>
-                  <p className="text-[13px] text-slate-500">
+                  <p className="text-[13px] text-[#7A756A]">
                     <bdi dir="ltr">{insp.referenceCode}</bdi> · {site ? pick(site.name, lang) : "—"} ·{" "}
                     <bdi dir="ltr">{insp.updatedAt}</bdi>
                   </p>

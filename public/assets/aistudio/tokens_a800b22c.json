@@ -1,0 +1,25 @@
+{
+  "brand": "SENTRIQ",
+  "theme": "Obsidian Instrument x Warm Architectural Stone (v2 High-Craft)",
+  "version": "2.0.0",
+  "color": {
+    "obsidian": {
+      "rail": { "value": "#0E1013", "type": "color" },
+      "deckTop": { "value": "#14181E", "type": "color" },
+      "deckBottom": { "value": "#0E1014", "type": "color" },
+      "surface": { "value": "#1B2028", "type": "color" },
+      "border": { "value": "#2A303B", "type": "color" }
+    },
+    "stone": {
+      "canvas": { "value": "#F2EFE8", "type": "color" },
+      "paper": { "value": "#FAF8F4", "type": "color" },
+      "sidebar": { "value": "#ECE8DF", "type": "color" },
+      "hairline": { "value": "#DDD7CA", "type": "color" }
+    },
+    "signal": {
+      "vermilion": { "value": "#D9461F", "type": "color" },
+      "emerald": { "value": "#147A5E", "type": "color" },
+      "amber": { "value": "#C47D15", "type": "color" }
+    }
+  }
+}
